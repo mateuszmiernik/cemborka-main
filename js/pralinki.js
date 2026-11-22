@@ -65,7 +65,7 @@
     return;
   }
 
-  const wordmarkPath = "/images/logo-pralinki.png";
+  const wordmarkPath = "/images/logo-pralinka.png";
   let activeIndex = 0;
   let lastTrigger = null;
   let touchStartX = null;
