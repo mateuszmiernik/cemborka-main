@@ -1,4 +1,7 @@
 (() => {
+  if (/iPhone/i.test(navigator.userAgent)) {
+    document.documentElement.classList.add("is-iphone");
+  }
   // Kolejność karuzeli odtwarza widok referencyjny: Śliwka, Żurawina, Mięta.
   const products = [
     {
@@ -37,6 +40,13 @@
       color: "Wiśnia w czekoladzie",
       cardImage: "/images/pralinki/pralinka-wisnia-papilotka.png",
     },
+    // Carousel-only variant; it intentionally has no hotspot in the box artwork.
+    {
+      id: "malwa",
+      slug: "pralinka-malwa",
+      color: "Malwa",
+      cardImage: "/images/pralinki/pralinka-malwa-papilotka.png",
+    },
   ];
 
   const mainView = document.getElementById("pralinkiMainView");
@@ -65,7 +75,7 @@
     return;
   }
 
-  const wordmarkPath = "/images/logo-pralinki.png";
+  const wordmarkPath = "/images/logo-pralinka.png";
   let activeIndex = 0;
   let lastTrigger = null;
   let touchStartX = null;
@@ -110,7 +120,7 @@
           <del><span class="visually-hidden">Cena regularna: </span>${formatPrice(regularPrice)}</del>
           <strong><span class="visually-hidden">Cena: </span>${formatPrice(price)}</strong>
         </div>
-        <span class="pralinki-card-price-note">CENA PREORDER<br>TYLKO PRZEZ TEN<br>TYDZIEŃ</span>
+        <span class="pralinki-card-price-note">CENA PREORDER<br>TYLKO DO<br>29.11.2026 r.</span>
       `;
     } else if (price !== null) {
       priceNode.innerHTML = `
@@ -196,7 +206,7 @@
     detailsLink.setAttribute("aria-label", `Dowiedz się więcej o torebce Pralinka ${product.color}`);
     footer.appendChild(detailsLink);
 
-    card.append(imageFrame, selector, footer);
+    card.append(selector, imageFrame, footer);
     card.dataset.productIndex = String(productIndex);
     card.dataset.productSlug = productData?.slug || product.slug;
     return card;
