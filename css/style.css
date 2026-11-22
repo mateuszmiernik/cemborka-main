@@ -3624,3 +3624,14 @@ html.is-iphone .pralinki-product-card[data-product-slug="pralinka-zurawina"] {
   aspect-ratio: auto;
   margin: 0;
 }
+
+/* Carousel-only Malwa cutout; tuned to the visible bag, not the PNG canvas. */
+.pralinki-product-card[data-product-slug="pralinka-malwa"] {
+  --pralinki-image-scale: 1.565;
+}
+
+@media (max-width: 700px) {
+  .pralinki-product-card[data-product-slug="pralinka-malwa"] {
+    --pralinki-image-scale: 1.36;
+  }
+}

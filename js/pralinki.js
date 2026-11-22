@@ -40,6 +40,13 @@
       color: "Wiśnia w czekoladzie",
       cardImage: "/images/pralinki/pralinka-wisnia-papilotka.png",
     },
+    // Carousel-only variant; it intentionally has no hotspot in the box artwork.
+    {
+      id: "malwa",
+      slug: "pralinka-malwa",
+      color: "Malwa",
+      cardImage: "/images/pralinki/pralinka-malwa-papilotka.png",
+    },
   ];
 
   const mainView = document.getElementById("pralinkiMainView");
