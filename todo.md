@@ -12,19 +12,34 @@ KARUZELA PRALINKI:
 ~~-> STRZALKI W BOK --> TAKIE JAK SA PRZY DANYM MODELU~~
 ~~-> PRZY KLIKNIECIU WCHODZI NA PODSTRONE WYBRANEGO MODELU~~
 --> jeszcze mnozna klikac na napisy w kartach pralinek i nic sie nie dzieje, niech tez przechodzi na podstrone konkretnej pralinki
+--> 'PRALINKI' wieksze
 
 PODSTRONA MODELE:
 ~~-> NOWE ZDJECIA --> galleryImages: -1.webp, -main.webp, potem wymiarowanie 1 i 2~~
 
 podstrona konkretnego modelu:
 ~~-> zdjecie jedno jest za duzo, ma byc jak w faworytkach np. ze rozmiary sa zawsze takie same (nadal to smao)~~
+-> przy zoomie robi sie ramka jakby focus
+-> dodac kolekcje do wszystkich torebek - pralinki
+-> odstep przy zdjeciu kolekcja
+-> jak robie sobie scroll - duzo i potem + to wgle traci tresc
+-> dodac nowe zdjecia wymiarowanie (sprwadzic czy ai cos zrobil ze nie dziala jak powinno)
 
+
+-> WYKASOWAC folder PLIKI oraz WIZUALIZACJE
+
+-> 
 
 formularz:
 Model -> za dluga lista
 
 Regulamin i Polityka Prywatnosci
 -> KRS
+
+
+    DESKTOP:
+KARUZELA PRALINKI:
+-> jak mam okno przegladarki i zmniejszam jego wysokosc to zdjecie pralinki powinno sie skalowac - robic sie mniejsze proporcjonalnie, aby byly zachowane odpowiednie odstepy od zdjecia i napisow czy lini na dole. A nie ze teraz, jak otworze karuzele na troche mniejszym oknie to wtedy to zdjecie pralinki mi sie chowa. Ogolnie na mobilce tez dobrze jakby dalo sie zmieniac odleglosci od elementow - napisow od zdjecia,bo teraz mam wrazenie ze jak samemu probowalem to zrobic dokladniej to nie moge.
 
 
     MOBILKA:
