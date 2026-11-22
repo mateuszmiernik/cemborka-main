@@ -1,4 +1,7 @@
 (() => {
+  if (/iPhone/i.test(navigator.userAgent)) {
+    document.documentElement.classList.add("is-iphone");
+  }
   // Kolejność karuzeli odtwarza widok referencyjny: Śliwka, Żurawina, Mięta.
   const products = [
     {

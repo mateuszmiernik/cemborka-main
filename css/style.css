@@ -3083,7 +3083,7 @@ body.pralinki-selection-open {
  * values normalize the visible bag size and center its visible silhouette.
  */
 .pralinki-product-card[data-product-slug="pralinka-landrynka"] {
-  --pralinki-image-scale: 1.65;
+  --pralinki-image-scale: 1.75;
   --pralinki-image-offset-y: 5.9%;
 }
 
@@ -3393,8 +3393,7 @@ body.pralinki-selection-open {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     width: 100%;
-    height: min(72vh, 42rem);
-    height: min(72dvh, 42rem);
+    height: min(76dvh, 42rem);
     min-height: 0;
     aspect-ratio: auto;
     margin: 0;
@@ -3431,7 +3430,7 @@ body.pralinki-selection-open {
 }
 
 @media (max-width: 700px) {
-  .pralinki-carousel {
+  /* .pralinki-carousel {
     padding-top: 0.75rem;
     padding-bottom: 0.75rem;
   }
@@ -3439,11 +3438,11 @@ body.pralinki-selection-open {
   .pralinki-carousel-track {
     height: min(74vh, 42rem);
     height: min(74dvh, 42rem);
-  }
+  } */
 
-  .pralinki-product-card-select {
+  /* .pralinki-product-card-select {
     padding: 0.6rem 0.7rem 0;
-  }
+  } */
 
   /* Mobile spacing controls: tweak these two values to adjust the image gaps. */
   .pralinki-product-card {
@@ -3452,45 +3451,79 @@ body.pralinki-selection-open {
   }
 
   .pralinki-product-card[data-product-slug="pralinka-landrynka"] {
-    --pralinki-image-scale: 1.436;
-    --pralinki-image-offset-y: 5.14%;
+    --pralinki-image-scale: 1.65;
+    --pralinki-image-offset-y: 6.14%;
   }
 
   .pralinki-product-card[data-product-slug="pralinka-makowka"] {
-    --pralinki-image-scale: 1.535;
+    --pralinki-image-scale: 1.65;
+    --pralinki-image-offset-y: -1.14%;
   }
 
   .pralinki-product-card[data-product-slug="pralinka-mieta-w-czekoladzie"] {
-    --pralinki-image-scale: 1.493;
+    --pralinki-image-scale: 1.65;
+    --pralinki-image-offset-y: 0.1%;
   }
 
   .pralinki-product-card[data-product-slug="pralinka-sliwka"] {
-    --pralinki-image-scale: 1.504;
-    --pralinki-image-offset-y: -2.61%;
+    --pralinki-image-scale: 1.65;
+    --pralinki-image-offset-y: -3.54%;
   }
 
   .pralinki-product-card[data-product-slug="pralinka-wisnia-w-czekoladzie"] {
-    --pralinki-image-scale: 1.542;
+    --pralinki-image-scale: 1.65;
     --pralinki-image-offset-y: 0.05%;
   }
 
   .pralinki-product-card[data-product-slug="pralinka-zurawina"] {
-    --pralinki-image-scale: 1.535;
+    --pralinki-image-scale: 1.65;
+    --pralinki-image-offset-y: -1.05%;
   }
 
-  .pralinki-card-wordmark {
+  /* IPHONE */
+  html.is-iphone .pralinki-product-card[data-product-slug="pralinka-landrynka"] {
+  --pralinki-image-scale: 1.8;
+  --pralinki-image-offset-y: 6.14%;
+}
+
+html.is-iphone .pralinki-product-card[data-product-slug="pralinka-makowka"] {
+  --pralinki-image-scale: 1.8;
+  --pralinki-image-offset-y: -1.6%;
+}
+
+html.is-iphone .pralinki-product-card[data-product-slug="pralinka-mieta-w-czekoladzie"] {
+  --pralinki-image-scale: 1.8;
+  
+}
+
+html.is-iphone .pralinki-product-card[data-product-slug="pralinka-sliwka"] {
+  --pralinki-image-scale: 1.8;
+  --pralinki-image-offset-y: -4%;
+}
+
+html.is-iphone .pralinki-product-card[data-product-slug="pralinka-wisnia-w-czekoladzie"] {
+  --pralinki-image-scale: 1.8;
+  --pralinki-image-offset-y: 0.05%;
+}
+
+html.is-iphone .pralinki-product-card[data-product-slug="pralinka-zurawina"] {
+  --pralinki-image-scale: 1.8;
+  --pralinki-image-offset-y: -1.25%;
+}
+
+  /* .pralinki-card-wordmark {
     width: min(58%, 12rem);
     max-height: 2.15rem;
     margin-top: 0.08rem;
     margin-bottom: 0.22rem;
-  }
+  } */
 
   .pralinki-card-color-name {
     font-size: clamp(1.1rem, 4.5vw, 1.45rem);
   }
 
   .pralinki-product-card {
-    --pralinki-card-footer-height: 4.65rem;
+    --pralinki-card-footer-height: 4.5rem;
   }
 
   .pralinki-product-card-footer {
@@ -3501,26 +3534,43 @@ body.pralinki-selection-open {
     margin-left: 0.75rem;
   }
 
-  .pralinki-card-price {
+  /* .pralinki-card-price {
     column-gap: 0.3rem;
-  }
+  } */
 
   .pralinki-card-price-values strong {
     font-size: clamp(1.3rem, 5.5vw, 1.6rem);
   }
 
+  .pralinki-card-price-values del {
+    /* font-size: clamp(0.925rem, 4.4vw, 1.4rem); */
+    font-size: clamp(1.3rem, 5.5vw, 1.6rem);
+    letter-spacing: 0.025rem;
+  }
+
+  .pralinki-card-price-values del::after {
+    position: absolute;
+    top: 53%;
+    left: -0.03em;
+    width: calc(100% + 0.06em);
+    height: 1px;
+    background: currentColor;
+    content: "";
+    transform: rotate(-8deg);
+    transform-origin: left center;
+  }
+
   .pralinki-card-price-note {
-    font-size: 0.5rem;
+    font-size: .6875rem;
   }
 
   .pralinki-card-details-link {
-    min-height: 2.6rem;
-    font-size: clamp(0.75rem, 3vw, 0.85rem);
+    font-size: .6875rem;
   }
 
   .pralinki-carousel-arrow {
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 2rem;
+    height: 2rem;
   }
 }
 

@@ -12,7 +12,7 @@ KARUZELA PRALINKI:
 ~~-> STRZALKI W BOK --> TAKIE JAK SA PRZY DANYM MODELU~~
 ~~-> PRZY KLIKNIECIU WCHODZI NA PODSTRONE WYBRANEGO MODELU~~
 --> jeszcze mnozna klikac na napisy w kartach pralinek i nic sie nie dzieje, niech tez przechodzi na podstrone konkretnej pralinki
---> 'PRALINKI' wieksze
+--> przycisk 'x' w kolku jak w aplikacji juz jest, wyjscia z konkretnego modelu/karuzeli wczesniej
 
 PODSTRONA MODELE:
 ~~-> NOWE ZDJECIA --> galleryImages: -1.webp, -main.webp, potem wymiarowanie 1 i 2~~
