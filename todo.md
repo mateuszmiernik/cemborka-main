@@ -41,8 +41,22 @@ Regulamin i Polityka Prywatnosci
 KARUZELA PRALINKI:
 -> jak mam okno przegladarki i zmniejszam jego wysokosc to zdjecie pralinki powinno sie skalowac - robic sie mniejsze proporcjonalnie, aby byly zachowane odpowiednie odstepy od zdjecia i napisow czy lini na dole. A nie ze teraz, jak otworze karuzele na troche mniejszym oknie to wtedy to zdjecie pralinki mi sie chowa. Ogolnie na mobilce tez dobrze jakby dalo sie zmieniac odleglosci od elementow - napisow od zdjecia,bo teraz mam wrazenie ze jak samemu probowalem to zrobic dokladniej to nie moge.
 
+.pralinki-carousel-track
+    height: 640px
+
+.pralinki-product-card-footer
+    --pralinki-card-footer-height
+
+
+.pralinki-card-price-values del
+    font-size:20px --> to samo co font-size: clamp(1rem, 1.4vw, 1.25rem);
+    ~~DONE
+
+.pralinki-card-price-note
+    font-size: 13px
 
     MOBILKA:
+-> tak jak bylo w projekcie przed naszymi zmianami dotyczacymi pralinek. Mobilna wersja strony powinna byc jak bylo czyli mniej niz 1024px jesli sie nie myle - czyli np. zmiana zdjecia pralinki-hero.webp na pralinki-kolekcja-mobilka.webp etc.
 
 KARUZELA PRALINKI:
 -> proporcje - zdjecie pralinki za male

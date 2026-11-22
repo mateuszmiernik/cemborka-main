@@ -2970,7 +2970,7 @@ body.pralinki-selection-open {
   align-items: stretch;
   gap: clamp(0.75rem, 1.4vw, 1.35rem);
   width: min(100%, 82rem);
-  height: min(64vh, 35.5rem, 35.8vw);
+  height: 640px;
   min-height: 0;
   max-height: 100%;
   margin: auto;
@@ -2978,7 +2978,7 @@ body.pralinki-selection-open {
 
 .pralinki-product-card {
   position: relative;
-  --pralinki-card-footer-height: 5.1rem;
+  --pralinki-card-footer-height: 5.6rem;
   /* Desktop spacing controls: adjust the photo breathing room here. */
   --pralinki-image-gap-before: clamp(0.375rem, 1.2vh, 0.75rem);
   --pralinki-image-gap-after: clamp(0.375rem, 1.2vh, 0.75rem);
@@ -3043,8 +3043,8 @@ body.pralinki-selection-open {
   display: block;
   flex: 0 0 auto;
   width: min(56%, 13rem);
-  max-height: 2.55rem;
-  margin: 0.12rem auto 0.5rem;
+  max-height: 3rem;
+  margin: -0.08rem auto 0.8rem;
   object-fit: contain;
   filter: drop-shadow(0 0.1rem 0.5rem rgba(14, 1, 6, 0.7));
 }
@@ -3155,7 +3155,7 @@ body.pralinki-selection-open {
   position: relative;
   display: inline-block;
   color: var(--text-color);
-  font-size: clamp(0.72rem, 1.05vw, 0.95rem);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
   font-weight: 100;
   letter-spacing: 0.025rem;
   opacity: 0.68;
@@ -3190,7 +3190,7 @@ body.pralinki-selection-open {
   min-width: 0;
   margin: 0;
   color: var(--accent-red);
-  font-size: clamp(0.42rem, 0.52vw, 0.58rem);
+  font-size: 13px;
   letter-spacing: 0.0313rem;
   line-height: 1.08;
 }
