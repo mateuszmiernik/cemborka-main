@@ -196,7 +196,7 @@
     detailsLink.setAttribute("aria-label", `Dowiedz się więcej o torebce Pralinka ${product.color}`);
     footer.appendChild(detailsLink);
 
-    card.append(imageFrame, selector, footer);
+    card.append(selector, imageFrame, footer);
     card.dataset.productIndex = String(productIndex);
     card.dataset.productSlug = productData?.slug || product.slug;
     return card;
