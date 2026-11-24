@@ -115,11 +115,11 @@ const pralinkaDetails = `
   `;
 
 const pralinkaContent = {
-  description: `PRALINKA to najmniejsza i najsłodsza spośród naszych modeli – stworzona z aksamitnie miękkiej, przyjemnej w dotyku tkaniny, co sprawia, że jeszcze trudniej jej się oprzeć. Niech jednak nie zwiedzie Cię jej deserowa delikatność, tkanina jest odporna na zabrudzenia, płyny i ścieranie, a ewentualne plamy usuwają się z niego z łatwością, dzięki czemu bez szwanku przetrwa każdą codzienną przygodę. O nieoczywistym charakterze torby decyduje autorska rączka. Ten dekoracyjny detal łączy ozdobną formę z funkcjonalnością, skrywając wewnątrz mechanizm regulacji jej długości. Zaprojektowana i uszyta w Polsce.`,
+  description: `PRALINKA to najmniejsza i najsłodsza spośród naszych modeli - stworzona z aksamitnie miękkiej, przyjemnej w dotyku tkaniny, co sprawia, że jeszcze trudniej jej się oprzeć. Niech jednak nie zwiedzie Cię jej deserowa delikatność, tkanina jest odporna na zabrudzenia, płyny i ścieranie, a ewentualne plamy usuwają się z niego z łatwością, dzięki czemu bez szwanku przetrwa każdą codzienną przygodę. O nieoczywistym charakterze torby decyduje autorska rączka. Ten dekoracyjny detal łączy ozdobną formę z funkcjonalnością, skrywając wewnątrz mechanizm regulacji jej długości. Zaprojektowana i uszyta w Polsce.`,
   details: pralinkaDetails,
   material: `
     <p style="margin: 0 0 8px 0;"><strong>Skład:</strong> aksamit poliestrowy + bawełna</p>
-    <p style="margin: 0 0 8px 0;">W kolekcji PRALINKA celowo postawiliśmy na tę konkretną tkaninę. Zależało nam na połączeniu szlachetnej, aksamitnej miękkości z maksymalną trwałością, ta tkanina posiada certyfikat OEKO-TEX Standard 100 oraz powłokę hydrofobową, jest wyjątkowo łatwa w czyszczeniu i odporna na codzienne ścieranie. Dzięki temu torebka nie tylko zachwyca wyglądem, ale zachowuje nieskazitelną formę przez długi czas.</p>
+    <p style="margin: 0 0 8px 0;">W kolekcji PRALINKA celowo postawiliśmy na tę konkretną tkaninę. Zależało nam na połączeniu szlachetnej, aksamitnej miękkości z maksymalną trwałością. Tkanina zewnętrzna posiada certyfikat OEKO-TEX Standard 100 oraz powłokę hydrofobową, jest wyjątkowo łatwa w czyszczeniu i odporna na codzienne ścieranie. Dzięki temu torebka nie tylko zachwyca wyglądem, ale zachowuje nieskazitelną formę przez długi czas.</p>
   `,
   care: `Dzięki powłoce hydrofobowej zabrudzenia usuniesz z łatwością. Rozlane płyny od razu odsącz ręcznikiem papierowym bez pocierania. Plamy przetrzyj delikatnie (zgodnie z kierunkiem włosa) miękką ściereczką zwilżoną letnią wodą z odrobiną mydła. Po wyschnięciu w temperaturze pokojowej przeczesz miejsce miękką szczoteczką, by przywrócić puszystość. Nie prać w pralce, nie wybielać i nie suszyć na źródłach ciepła.`,
 };
