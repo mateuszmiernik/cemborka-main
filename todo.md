@@ -75,7 +75,7 @@ podstrona konkretnego modelu:
 
 MONITOR: 2048px (width) 1920px (width)
 
-MAC PRO: 1496px x 792px (SAFARI)
+MAC PRO: 1496px x 848px (SAFARI)
 
 MAC: 1440px x 812px(CHROME) 1440px x 820 (SAFARI)
 
