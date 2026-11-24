@@ -23,12 +23,11 @@ podstrona konkretnego modelu:
 -> dodac kolekcje do wszystkich torebek - pralinki
 -> odstep przy zdjeciu kolekcja
 -> jak robie sobie scroll - duzo i potem + to wgle traci tresc
--> dodac nowe zdjecia wymiarowanie (sprwadzic czy ai cos zrobil ze nie dziala jak powinno)
+~~-> dodac nowe zdjecia wymiarowanie (sprwadzic czy ai cos zrobil ze nie dziala jak powinno)~~
 
 
 -> WYKASOWAC folder PLIKI oraz WIZUALIZACJE
 
--> 
 
 formularz:
 Model -> za dluga lista
