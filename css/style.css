@@ -3194,7 +3194,7 @@ body.pralinki-selection-open {
   min-width: 0;
   margin: 0;
   color: var(--accent-red);
-  font-size: 13px;
+  font-size: .8125rem;
   letter-spacing: 0.0313rem;
   line-height: 1.08;
 }
@@ -3381,8 +3381,6 @@ body.pralinki-selection-open {
 
 }
 
-
-
 @media (max-width: 900px) {
   .pralinki-carousel {
     display: grid;
@@ -3434,6 +3432,10 @@ body.pralinki-selection-open {
 }
 
 @media (max-width: 700px) {
+  .cta-button-wordmark {
+      width: min(45%, 12rem);
+  }
+
   /* .pralinki-carousel {
     padding-top: 0.75rem;
     padding-bottom: 0.75rem;
@@ -3488,7 +3490,7 @@ body.pralinki-selection-open {
     --pralinki-image-scale: 1.48;
     --pralinki-image-offset-y: -1.35%;
   }
-  }
+}
 
   /* IPHONE */
 html.is-iphone .pralinki-product-card[data-product-slug="pralinka-landrynka"] {
@@ -3587,7 +3589,6 @@ html.is-iphone .pralinki-product-card[data-product-slug="pralinka-malwa"] {
     width: 2rem;
     height: 2rem;
   }
-}
 
 @media (max-width: 360px) {
   .pralinki-product-card-footer {
