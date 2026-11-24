@@ -104,21 +104,35 @@ function buildModelDescription(model, materialType) {
 }
 
 
-const pralinkaContent = {
-  description: `PRALINKA to najmniejsza i najsłodsza spośród naszych modeli – stworzona z aksamitnie miękkiej, przyjemnej w dotyku tkaniny, co sprawia, że jeszcze trudniej jej się oprzeć.<span class="model-desc-break"></span>Niech jednak nie zwiedzie Cię jej deserowa delikatność – ten szlachetny welur jest wyjątkowo odporny na zabrudzenia, płyny i ścieranie, a ewentualne plamy usuwają się z niego z łatwością, dzięki czemu bez szwanku przetrwa każdą codzienną przygodę. Całość dopełnia dekoracyjna rączka, która łączy biżuteryjną formę z funkcjonalnością, dyskretnie skrywając wewnątrz mechanizm regulacji długości paska. Zaprojektowana i uszyta w Polsce.`,
-  details: `
+const pralinkaDetails = `
     <ul>
       <li><strong>Regulacja:</strong> mechanizm rączki opiera się na ozdobnej kokardzie. Aby zmienić długość, wystarczy ją rozwiązać, ściągnąć lub rozciągnąć rączkę do dowolnej długości i ponownie zawiązać.</li>
+      <li><strong>Zapięcie:</strong> Torebka posiada zapięcie główne na magnes.</li>
       <li><strong>Komfort:</strong> rączka torby posiada miękkie wypełnienie, co nadaje dodatkowego komfortu przy noszeniu.</li>
-      <li><strong>Wnętrze:</strong> torebka posiada kieszonkę otwartą na drobiazgi.</li>
+      <li><strong>Wnętrze:</strong> torebka posiada wewnątrz kieszonkę bez zapięcia</li>
       <li><strong>Produkcja:</strong> zaprojektowana i uszyta w Polsce</li>
     </ul>
+  `;
+
+const pralinkaContent = {
+  description: `PRALINKA to najmniejsza i najsłodsza spośród naszych modeli – stworzona z aksamitnie miękkiej, przyjemnej w dotyku tkaniny, co sprawia, że jeszcze trudniej jej się oprzeć. Niech jednak nie zwiedzie Cię jej deserowa delikatność, tkanina jest odporna na zabrudzenia, płyny i ścieranie, a ewentualne plamy usuwają się z niego z łatwością, dzięki czemu bez szwanku przetrwa każdą codzienną przygodę. O nieoczywistym charakterze torby decyduje autorska rączka. Ten dekoracyjny detal łączy ozdobną formę z funkcjonalnością, skrywając wewnątrz mechanizm regulacji jej długości. Zaprojektowana i uszyta w Polsce.`,
+  details: pralinkaDetails,
+  material: `
+    <p style="margin: 0 0 8px 0;"><strong>Skład:</strong> aksamit poliestrowy + bawełna</p>
+    <p style="margin: 0 0 8px 0;">W kolekcji PRALINKA celowo postawiliśmy na tę konkretną tkaninę. Zależało nam na połączeniu szlachetnej, aksamitnej miękkości z maksymalną trwałością, ta tkanina posiada certyfikat OEKO-TEX Standard 100 oraz powłokę hydrofobową, jest wyjątkowo łatwa w czyszczeniu i odporna na codzienne ścieranie. Dzięki temu torebka nie tylko zachwyca wyglądem, ale zachowuje nieskazitelną formę przez długi czas.</p>
   `,
+  care: `Dzięki powłoce hydrofobowej zabrudzenia usuniesz z łatwością. Rozlane płyny od razu odsącz ręcznikiem papierowym bez pocierania. Plamy przetrzyj delikatnie (zgodnie z kierunkiem włosa) miękką ściereczką zwilżoną letnią wodą z odrobiną mydła. Po wyschnięciu w temperaturze pokojowej przeczesz miejsce miękką szczoteczką, by przywrócić puszystość. Nie prać w pralce, nie wybielać i nie suszyć na źródłach ciepła.`,
+};
+
+const pralinkaTaftowaContent = {
+  description: `PRALINKA to najmniejsza i najsłodsza spośród naszych modeli.  Posiada miękką, plastyczną konstrukcję, dzięki której materiał swobodnie pracuje i opalizuje, zmieniając kolor zależnie od kąta padania światła. O nieoczywistym charakterze torby decyduje autorska rączka. Ten dekoracyjny detal łączy ozdobną formę z funkcjonalnością, skrywając wewnątrz mechanizm regulacji jej długości. Torebka naturalnie dopasuje się do odważnych stylizacji, ale również świetnie sprawdzi się w minimalistycznych outfitach, stając się najmocniejszym akcentem, który zdefiniuje cały Twój look. Zaprojektowana i uszyta w Polsce`,
+  details: pralinkaDetails,
   material: `
     <p style="margin: 0 0 8px 0;"><strong>Skład:</strong> poliester + bawełna</p>
-    <p style="margin: 0 0 8px 0;">W kolekcji PRALINKA celowo postawiliśmy na tę konkretną tkaninę. Zależało nam na połączeniu szlachetnej, aksamitnej miękkości z maksymalną trwałością. Ten welur posiada certyfikat OEKO-TEX Standard 100 oraz powłokę hydrofobową, jest wyjątkowo łatwy w czyszczeniu i odporny na codzienne ścieranie. Dzięki temu torebka nie tylko zachwyca wyglądem, ale zachowuje nieskazitelną formę przez długi czas.</p>
+    <p style="margin: 0 0 8px 0;">Torba stworzona z tafty poliestrowej, która opalizuje na kilka odcieni - jej barwa zależy od kąta padania światła.</p>
+    <p class="material-polyester-copy">Szyjemy z końcówek kolekcji tkanin oraz tzw. deadstocków. To właśnie dlatego nasze torby powstają w krótkich seriach. Świadomie dajemy drugie życie materiałom, które już wyprodukowano. Dzięki temu działamy w zrównoważony sposób. Wykorzystujemy tkaniny pochodzące z UE.</p>
   `,
-  care: `Dzięki powłoce hydrofobowej ewentualne zabrudzenia usuniesz z łatwością. Rozlane płyny wystarczy natychmiast odsączyć ręcznikiem papierowym, unikając mocnego pocierania. Miejscowe plamy przetrzyj miękką ściereczką zwilżoną letnią wodą z dodatkiem delikatnego mydła – pamiętaj, aby zawsze czyścić tkaninę delikatnie i zgodnie z kierunkiem układania się włosa. Pozostaw torebkę do całkowitego wyschnięcia w temperaturze pokojowej, a na koniec przeczesz czyszczone miejsce miękką szczoteczką (np. do ubrań), aby rozdzielić włoski i przywrócić im pierwotną puszystość. Nie prać w pralce, nie stosować wybielaczy ani nie suszyć na źródłach ciepła (np. na kaloryferze czy suszarką).`,
+  care: `W przypadku zabrudzenia czyścić na sucho (rolką lub szczotką). Miejscowe plamy usuń lekko wilgotną ściereczką i łagodnym mydłem. Nie pierz w pralce. W razie zamoczenia susz równomiernie.`,
 };
 
 // Dane produktów
@@ -538,11 +552,11 @@ const products = [
       '/images/pralinki/wymiarowanie_pralinka_1.png',
       '/images/pralinki/wymiarowanie_pralinka_2.png',
     ],
-    description: pralinkaContent.description,
-    details: pralinkaContent.details,
-    material: pralinkaContent.material,
+    description: pralinkaTaftowaContent.description,
+    details: pralinkaTaftowaContent.details,
+    material: pralinkaTaftowaContent.material,
     delivery: buildDeliveryDetails('Pralinka'),
-    care: pralinkaContent.care,
+    care: pralinkaTaftowaContent.care,
   },
   {
     id: 'pralinka-malwa',
@@ -562,11 +576,11 @@ const products = [
       '/images/pralinki/wymiarowanie_pralinka_1.png',
       '/images/pralinki/wymiarowanie_pralinka_2.png',
     ],
-    description: pralinkaContent.description,
-    details: pralinkaContent.details,
-    material: pralinkaContent.material,
+    description: pralinkaTaftowaContent.description,
+    details: pralinkaTaftowaContent.details,
+    material: pralinkaTaftowaContent.material,
     delivery: buildDeliveryDetails('Pralinka'),
-    care: pralinkaContent.care,
+    care: pralinkaTaftowaContent.care,
   }
 ];
 
