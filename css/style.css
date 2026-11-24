@@ -989,12 +989,27 @@ body.home-page .home-container {
 }
 
 .regular-price {
+  position: relative;
+  display: inline-block;
   color: var(--text-color);
   font-size: 1.125rem;
   line-height: 1;
   letter-spacing: 0.025rem;
   opacity: 0.68;
-  text-decoration-thickness: 0.06em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.regular-price::after {
+  position: absolute;
+  top: 53%;
+  left: -0.03em;
+  width: calc(100% + 0.06em);
+  height: 1px;
+  background: currentColor;
+  content: "";
+  transform: rotate(-8deg);
+  transform-origin: left center;
 }
 
 .product-info .regular-price {
