@@ -117,6 +117,7 @@ function buildBuyButtonMarkup(product) {
 function renderModels() {
   const container = document.getElementById("modelsContainer");
   const productsByModel = getProductsByModel();
+  delete productsByModel.Pralinka;
   const modelDescriptions = {
     Faworyta:
       "Duża, wyrazista torba typu statement, która pomieści wszystkie Twoje historie i zdefiniuje każdą stylizację.",
@@ -250,9 +251,7 @@ function getOrderSeedProduct() {
   return isProductAvailable(product) ? product : null;
 }
 
-function buildOrderModelOptions(selectedSlug) {
-  const availableProducts = getAvailableProducts();
-
+function buildOrderModelOptions(selectedSlug, availableProducts) {
   return availableProducts
     .map((product) => {
       const selectedAttr = product.slug === selectedSlug ? "selected" : "";
@@ -350,8 +349,15 @@ function clearOrderFormDraft() {
   }
 }
 
-function getOrderDraftItems(draft, fallbackSlug) {
-  const fallbackItems = [{ slug: fallbackSlug, quantity: 1 }];
+function getOrderDraftItems(draft, fallbackSlug, allowedProducts) {
+  const allowedSlugs = new Set(allowedProducts.map((product) => product.slug));
+  const fallbackProduct =
+    allowedProducts.find((product) => product.slug === fallbackSlug) ||
+    allowedProducts[0];
+  const fallbackItems = fallbackProduct
+    ? [{ slug: fallbackProduct.slug, quantity: 1 }]
+    : [];
+
   if (!draft || !Array.isArray(draft.items) || draft.items.length === 0)
     return fallbackItems;
 
@@ -359,7 +365,12 @@ function getOrderDraftItems(draft, fallbackSlug) {
     if (!item || typeof item !== "object") return false;
     const product =
       typeof item.slug === "string" ? getProductBySlug(item.slug) : null;
-    if (!isProductAvailable(product)) return false;
+    if (
+      !isProductAvailable(product) ||
+      !allowedSlugs.has(product.slug)
+    ) {
+      return false;
+    }
 
     const quantity = Number(item.quantity);
     return Number.isFinite(quantity) && quantity >= 1;
@@ -564,7 +575,7 @@ function initializeOrderCustomSelects(root) {
   }
 }
 
-function createOrderItemRow(selectedSlug, quantity) {
+function createOrderItemRow(selectedSlug, quantity, availableProducts) {
   const row = document.createElement("div");
   row.className = "order-item-row";
 
@@ -572,7 +583,7 @@ function createOrderItemRow(selectedSlug, quantity) {
     <div class="order-field order-field-select">
       <label>Model</label>
       <select class="order-model-select" name="orderModel[]" required>
-        ${buildOrderModelOptions(selectedSlug)}
+        ${buildOrderModelOptions(selectedSlug, availableProducts)}
       </select>
       <span class="order-select-icon material-symbols-outlined" aria-hidden="true">keyboard_arrow_down</span>
     </div>
@@ -845,11 +856,21 @@ function renderOrderForm() {
     return;
   }
 
-  const initialProduct = getOrderSeedProduct();
-  if (!initialProduct) {
+  const requestedProduct = getOrderSeedProduct();
+  const isPralinkaOrder = requestedProduct?.model === "Pralinka";
+  const orderProducts = availableProducts.filter((product) =>
+    isPralinkaOrder
+      ? product.model === "Pralinka"
+      : product.model !== "Pralinka",
+  );
+  if (orderProducts.length === 0) {
     window.location.href = toSitePath("modele/");
     return;
   }
+
+  const initialProduct =
+    orderProducts.find((product) => product.slug === requestedProduct?.slug) ||
+    orderProducts[0];
 
   container.innerHTML = `
     <section class="order-hero">
@@ -919,8 +940,15 @@ function renderOrderForm() {
   const orderForm = document.getElementById("orderForm");
   const orderDraft = readOrderFormDraft();
 
-  getOrderDraftItems(orderDraft, initialProduct.slug).forEach((item) => {
-    itemsContainer.appendChild(createOrderItemRow(item.slug, item.quantity));
+  const orderDraftItems = getOrderDraftItems(
+    orderDraft,
+    initialProduct.slug,
+    orderProducts,
+  );
+  orderDraftItems.forEach((item) => {
+    itemsContainer.appendChild(
+      createOrderItemRow(item.slug, item.quantity, orderProducts),
+    );
   });
 
   initializeOrderCustomSelects(container);
@@ -928,7 +956,7 @@ function renderOrderForm() {
   updateOrderRemoveButtonsState();
 
   addRowButton.addEventListener("click", () => {
-    const newRow = createOrderItemRow(availableProducts[0].slug, 1);
+    const newRow = createOrderItemRow(orderProducts[0].slug, 1, orderProducts);
     itemsContainer.appendChild(newRow);
     initializeOrderCustomSelects(newRow);
     updateOrderRemoveButtonsState();
