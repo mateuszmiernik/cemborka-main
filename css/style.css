@@ -2020,7 +2020,7 @@ body.product-lightbox-open {
   }
 
   .purchase-section .regular-price {
-    font-size: 1.25rem;
+    font-size: clamp(2.35rem, 2.7vw, 2.5rem);
   }
   
 
@@ -3490,9 +3490,8 @@ body.pralinki-selection-open {
     --pralinki-image-scale: 1.48;
     --pralinki-image-offset-y: -1.35%;
   }
-}
 
-  /* IPHONE */
+   /* IPHONE */
 html.is-iphone .pralinki-product-card[data-product-slug="pralinka-landrynka"] {
   --pralinki-image-scale: 1.8;
   --pralinki-image-offset-y: 6.14%;
@@ -3589,6 +3588,7 @@ html.is-iphone .pralinki-product-card[data-product-slug="pralinka-malwa"] {
     width: 2rem;
     height: 2rem;
   }
+}
 
 @media (max-width: 360px) {
   .pralinki-product-card-footer {
