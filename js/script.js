@@ -1875,6 +1875,45 @@ let currentDesktopImageIndex = 0;
 let totalDesktopImages = 0;
 let desktopDetailsColumnObserver = null;
 let desktopDetailsResizeBound = false;
+let desktopDetailsSyncFrameId = 0;
+let lastDesktopProductViewportMode = null;
+
+function resetProductPageScrollPosition() {
+  if (!document.body.classList.contains("product-page")) return;
+
+  if (window.scrollY !== 0 || window.scrollX !== 0) {
+    window.scrollTo(0, 0);
+  }
+  if (document.documentElement.scrollTop !== 0) {
+    document.documentElement.scrollTop = 0;
+  }
+  if (document.body.scrollTop !== 0) {
+    document.body.scrollTop = 0;
+  }
+
+  const detailContainer = document.querySelector(".product-detail-container");
+  if (
+    detailContainer instanceof HTMLElement &&
+    detailContainer.scrollTop !== 0
+  ) {
+    detailContainer.scrollTop = 0;
+  }
+}
+
+function scheduleDesktopProductLayoutSync() {
+  syncDesktopDetailsColumnHeight();
+  syncDesktopGalleryArrowOffsets();
+
+  if (desktopDetailsSyncFrameId) {
+    cancelAnimationFrame(desktopDetailsSyncFrameId);
+  }
+
+  desktopDetailsSyncFrameId = requestAnimationFrame(() => {
+    desktopDetailsSyncFrameId = 0;
+    syncDesktopDetailsColumnHeight();
+    syncDesktopGalleryArrowOffsets();
+  });
+}
 
 function setupDesktopGallery() {
   const galleryContainer = document.querySelector(".desktop-gallery-container");
@@ -1943,20 +1982,27 @@ function syncDesktopDetailsColumnHeight() {
 
     detailsColumn.style.removeProperty("--desktop-gallery-height");
     detailsColumn.style.removeProperty("--desktop-tabs-max-height");
+    lastDesktopProductViewportMode = "mobile";
     return;
   }
 
-  if (
-    window.matchMedia("(max-height: 900px) and (max-width: 1500px)").matches
-  ) {
+  if (window.matchMedia("(min-width: 1024px) and (max-height: 900px)").matches) {
     if (tabsContentContainer instanceof HTMLElement) {
       tabsContentContainer.classList.remove("is-scrollable");
     }
 
     detailsColumn.style.removeProperty("--desktop-gallery-height");
     detailsColumn.style.removeProperty("--desktop-tabs-max-height");
+
+    if (lastDesktopProductViewportMode === "mobile") {
+      resetProductPageScrollPosition();
+    }
+    lastDesktopProductViewportMode = "desktop-compact";
     return;
   }
+
+  resetProductPageScrollPosition();
+  lastDesktopProductViewportMode = "desktop-locked";
 
   const galleryContainer = document.querySelector(".desktop-gallery-container");
   const tabsSection = detailsColumn.querySelector(".tabs-section");
@@ -1980,6 +2026,9 @@ function syncDesktopDetailsColumnHeight() {
     return;
   }
 
+  detailsColumn.style.removeProperty("--desktop-gallery-height");
+  detailsColumn.style.removeProperty("--desktop-tabs-max-height");
+
   const galleryHeight = Math.round(
     galleryContainer.getBoundingClientRect().height,
   );
@@ -1990,8 +2039,6 @@ function syncDesktopDetailsColumnHeight() {
       `${galleryHeight}px`,
     );
   } else {
-    detailsColumn.style.removeProperty("--desktop-gallery-height");
-    detailsColumn.style.removeProperty("--desktop-tabs-max-height");
     tabsScrollableContainer.classList.remove("is-scrollable");
     return;
   }
@@ -2043,7 +2090,13 @@ function setupDesktopDetailsColumnObserver() {
   const galleryContainer = document.querySelector(".desktop-gallery-container");
 
   if (!desktopDetailsResizeBound) {
-    window.addEventListener("resize", syncDesktopDetailsColumnHeight);
+    window.addEventListener("resize", scheduleDesktopProductLayoutSync);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener(
+        "resize",
+        scheduleDesktopProductLayoutSync,
+      );
+    }
     desktopDetailsResizeBound = true;
   }
 
