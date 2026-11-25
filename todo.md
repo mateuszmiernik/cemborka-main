@@ -35,7 +35,7 @@ podstrona konkretnego modelu:
 
 
 formularz:
-Model -> za dluga lista
+~~Model -> za dluga lista~~
 
 Regulamin i Polityka Prywatnosci
 -> KRS
