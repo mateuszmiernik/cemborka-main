@@ -53,6 +53,7 @@
   const collectionView = document.getElementById("pralinkiCollectionView");
   const selectionScreen = document.getElementById("pralinkiSelectionScreen");
   const selectionTitle = document.getElementById("pralinkiSelectionTitle");
+  const selectionCloseButton = document.getElementById("pralinkiSelectionClose");
   const carouselTrack = document.getElementById("pralinkiCarouselTrack");
   const carouselStatus = document.getElementById("pralinkiCarouselStatus");
   const previousButton = document.getElementById("pralinkiCarouselPrevious");
@@ -144,20 +145,18 @@
     const isActive = position === 0;
     const productIndex = products.indexOf(product);
     const productData = getProductData(product);
+    const productDetailsUrl = getProductDetailsUrl(product);
     card.className = `pralinki-product-card${isActive ? " is-active" : ""}`;
     card.dataset.position = isActive ? "center" : position < 0 ? "previous" : "next";
     card.setAttribute("aria-current", isActive ? "true" : "false");
 
-    const selector = document.createElement("button");
-    selector.type = "button";
+    const selector = document.createElement("a");
     selector.className = "pralinki-product-card-select";
+    selector.href = productDetailsUrl;
     selector.dataset.carouselSelect = product.id;
-    selector.setAttribute("aria-pressed", String(isActive));
     selector.setAttribute(
       "aria-label",
-      isActive
-        ? `Wybrana torebka: Pralinka ${product.color}`
-        : `Pokaż pośrodku: Pralinka ${product.color}`,
+      `Zobacz torebkę Pralinka ${product.color}`,
     );
 
     const modelLabel = document.createElement("span");
@@ -182,7 +181,7 @@
 
     const imageFrame = document.createElement("a");
     imageFrame.className = "pralinki-card-image-frame";
-    imageFrame.href = getProductDetailsUrl(product);
+    imageFrame.href = productDetailsUrl;
 
     const productImage = document.createElement("img");
     productImage.className = "pralinki-card-image";
@@ -201,7 +200,7 @@
 
     const detailsLink = document.createElement("a");
     detailsLink.className = "pralinki-card-details-link";
-    detailsLink.href = getProductDetailsUrl(product);
+    detailsLink.href = productDetailsUrl;
     detailsLink.textContent = "DOWIEDZ SIĘ WIĘCEJ...";
     detailsLink.setAttribute("aria-label", `Dowiedz się więcej o torebce Pralinka ${product.color}`);
     footer.appendChild(detailsLink);
@@ -227,15 +226,6 @@
     carouselTrack.replaceChildren(fragment);
     selectionTitle.textContent = `Pralinka — ${products[activeIndex].color}`;
     carouselStatus.textContent = `Wybrana torebka: Pralinka ${products[activeIndex].color}. ${activeIndex + 1} z ${products.length}.`;
-  }
-
-  function setActiveProduct(productId) {
-    const nextIndex = products.findIndex((product) => product.id === productId);
-    if (nextIndex < 0 || nextIndex === activeIndex) return;
-
-    activeIndex = nextIndex;
-    renderCarousel();
-    focusActiveCard();
   }
 
   function moveCarousel(direction) {
@@ -379,11 +369,11 @@
     openSelection(hotspot.dataset.pralinka, hotspot);
   });
 
-  carouselTrack.addEventListener("click", (event) => {
-    const selector = event.target.closest("[data-carousel-select]");
-    if (!selector) return;
-    setActiveProduct(selector.dataset.carouselSelect);
-  });
+  if (selectionCloseButton) {
+    selectionCloseButton.addEventListener("click", () => {
+      closeSelection();
+    });
+  }
 
   previousButton.addEventListener("click", () => moveCarousel(-1));
   nextButton.addEventListener("click", () => moveCarousel(1));
