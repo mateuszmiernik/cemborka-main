@@ -136,6 +136,9 @@ function buildBuyButtonMarkup(product) {
 function renderModels() {
   const container = document.getElementById("modelsContainer");
   const productsByModel = getProductsByModel();
+  if (!isPralinkiPublicLaunchEnabled()) {
+    delete productsByModel.Pralinka;
+  }
   const modelDescriptions = {
     Faworyta:
       "Duża, wyrazista torba typu statement, która pomieści wszystkie Twoje historie i zdefiniuje każdą stylizację.",
@@ -269,8 +272,91 @@ function getOrderSeedProduct() {
   return isProductAvailable(product) ? product : null;
 }
 
-function getOrderAvailableProductsByModel() {
-  return getAvailableProducts().reduce((groups, product) => {
+const ORDER_FORM_DRAFT_STORAGE_KEY = "cemborka-order-form-draft";
+const ORDER_FORM_FRESH_SEED_STORAGE_KEY = "cemborka-order-fresh-seed";
+const PRALINKI_INVITE_ACCESS_STORAGE_KEY = "cemborka-pralinki-invite-access";
+const PRODUCT_ENTRY_SOURCE_STORAGE_KEY = "cemborka-product-entry-source";
+
+function canUseSessionStorage() {
+  try {
+    return (
+      typeof window !== "undefined" &&
+      typeof window.sessionStorage !== "undefined"
+    );
+  } catch {
+    return false;
+  }
+}
+
+function isPralinkiPublicLaunchEnabled() {
+  return (
+    typeof PRALINKI_PUBLIC_LAUNCH !== "undefined" &&
+    PRALINKI_PUBLIC_LAUNCH === true
+  );
+}
+
+function markPralinkiInviteAccess() {
+  if (!canUseSessionStorage()) return;
+
+  try {
+    window.sessionStorage.setItem(PRALINKI_INVITE_ACCESS_STORAGE_KEY, "true");
+  } catch {
+    // Ignorujemy błąd zapisu w sessionStorage.
+  }
+}
+
+function hasStoredPralinkiInviteAccess() {
+  if (!canUseSessionStorage()) return false;
+
+  try {
+    return (
+      window.sessionStorage.getItem(PRALINKI_INVITE_ACCESS_STORAGE_KEY) ===
+      "true"
+    );
+  } catch {
+    return false;
+  }
+}
+
+function setProductEntrySource(source) {
+  if (!canUseSessionStorage()) return;
+
+  try {
+    window.sessionStorage.setItem(PRODUCT_ENTRY_SOURCE_STORAGE_KEY, source);
+  } catch {
+    // Ignorujemy błąd zapisu w sessionStorage.
+  }
+}
+
+function getProductEntrySource() {
+  if (!canUseSessionStorage()) return "";
+
+  try {
+    return (
+      window.sessionStorage.getItem(PRODUCT_ENTRY_SOURCE_STORAGE_KEY) || ""
+    );
+  } catch {
+    return "";
+  }
+}
+
+function canIncludePralinkiInOrder(seedProduct = getOrderSeedProduct()) {
+  return (
+    isPralinkiPublicLaunchEnabled() ||
+    seedProduct?.model === "Pralinka" ||
+    hasStoredPralinkiInviteAccess()
+  );
+}
+
+function getOrderAllowedProducts(seedProduct = getOrderSeedProduct()) {
+  const includePralinki = canIncludePralinkiInOrder(seedProduct);
+  return getAvailableProducts().filter(
+    (product) => includePralinki || product.model !== "Pralinka",
+  );
+}
+
+function getOrderAvailableProductsByModel(seedProduct = getOrderSeedProduct()) {
+  return getOrderAllowedProducts(seedProduct).reduce((groups, product) => {
     if (!groups[product.model]) {
       groups[product.model] = [];
     }
@@ -293,7 +379,7 @@ function buildOrderModelGroupOptions(selectedModel) {
 
 function buildOrderColorOptions(modelName, selectedSlug) {
   const groups = getOrderAvailableProductsByModel();
-  const groupProducts = groups[modelName] || getAvailableProducts();
+  const groupProducts = groups[modelName] || getOrderAllowedProducts();
 
   return groupProducts
     .map((product) => {
@@ -312,20 +398,6 @@ function buildOrderQuantityOptions(selectedQuantity) {
     const selectedAttr = value === numericQty ? "selected" : "";
     return `<option value="${value}" ${selectedAttr}>x${value}</option>`;
   }).join("");
-}
-
-const ORDER_FORM_DRAFT_STORAGE_KEY = "cemborka-order-form-draft";
-const ORDER_FORM_FRESH_SEED_STORAGE_KEY = "cemborka-order-fresh-seed";
-
-function canUseSessionStorage() {
-  try {
-    return (
-      typeof window !== "undefined" &&
-      typeof window.sessionStorage !== "undefined"
-    );
-  } catch {
-    return false;
-  }
 }
 
 function consumeOrderFreshSeedSlug() {
@@ -412,16 +484,20 @@ function clearOrderFormDraft() {
   }
 }
 
-function getOrderDraftItems(draft, fallbackSlug) {
+function getOrderDraftItems(draft, fallbackSlug, allowedProducts = getOrderAllowedProducts()) {
   const fallbackItems = [{ slug: fallbackSlug, quantity: 1 }];
   if (!draft || !Array.isArray(draft.items) || draft.items.length === 0)
     return fallbackItems;
+
+  const allowedSlugs = new Set(allowedProducts.map((product) => product.slug));
 
   const validItems = draft.items.filter((item) => {
     if (!item || typeof item !== "object") return false;
     const product =
       typeof item.slug === "string" ? getProductBySlug(item.slug) : null;
-    if (!isProductAvailable(product)) return false;
+    if (!isProductAvailable(product) || !allowedSlugs.has(product.slug)) {
+      return false;
+    }
 
     const quantity = Number(item.quantity);
     return Number.isFinite(quantity) && quantity >= 1;
@@ -1017,14 +1093,18 @@ function renderOrderForm() {
   const container = document.getElementById("orderFormContainer");
   if (!container) return;
 
-  const availableProducts = getAvailableProducts();
-  if (availableProducts.length === 0) {
+  const initialProduct = getOrderSeedProduct();
+  if (!initialProduct) {
     window.location.href = toSitePath("modele/");
     return;
   }
 
-  const initialProduct = getOrderSeedProduct();
-  if (!initialProduct) {
+  if (initialProduct.model === "Pralinka") {
+    markPralinkiInviteAccess();
+  }
+
+  const availableProducts = getOrderAllowedProducts(initialProduct);
+  if (availableProducts.length === 0) {
     window.location.href = toSitePath("modele/");
     return;
   }
@@ -1105,6 +1185,7 @@ function renderOrderForm() {
   getOrderDraftItems(
     shouldUseSeedProduct ? null : orderDraft,
     initialProduct.slug,
+    availableProducts,
   ).forEach((item) => {
     itemsContainer.appendChild(createOrderItemRow(item.slug, item.quantity));
   });
@@ -1115,7 +1196,12 @@ function renderOrderForm() {
   writeOrderFormDraft(orderForm);
 
   addRowButton.addEventListener("click", () => {
-    const newRow = createOrderItemRow(availableProducts[0].slug, 1);
+    const groups = getOrderAvailableProductsByModel(initialProduct);
+    const defaultAddSlug =
+      initialProduct.model === "Pralinka" && groups.Pralinka?.[0]
+        ? groups.Pralinka[0].slug
+        : availableProducts[0].slug;
+    const newRow = createOrderItemRow(defaultAddSlug, 1);
     itemsContainer.appendChild(newRow);
     initializeOrderCustomSelects(newRow);
     updateOrderRemoveButtonsState();
@@ -1257,6 +1343,20 @@ function renderProductDetail() {
   if (!product) {
     window.location.href = toSitePath("modele/");
     return;
+  }
+
+  if (product.model === "Pralinka") {
+    markPralinkiInviteAccess();
+
+    if (!isPralinkiPublicLaunchEnabled() && document.head) {
+      let robotsMeta = document.head.querySelector('meta[name="robots"]');
+      if (!(robotsMeta instanceof HTMLMetaElement)) {
+        robotsMeta = document.createElement("meta");
+        robotsMeta.setAttribute("name", "robots");
+        document.head.appendChild(robotsMeta);
+      }
+      robotsMeta.setAttribute("content", "noindex, nofollow");
+    }
   }
 
   document.title = `${product.model} ${product.color} - CEMBORKA`;
@@ -2264,6 +2364,21 @@ function getParentPageUrl() {
   }
 
   if (path.includes("/produkt")) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const slug = urlParams.get("slug");
+    const product =
+      slug && typeof getProductBySlug === "function"
+        ? getProductBySlug(slug)
+        : null;
+
+    if (
+      product?.model === "Pralinka" &&
+      (!isPralinkiPublicLaunchEnabled() ||
+        getProductEntrySource() === "pralinki")
+    ) {
+      return toSitePath("pralinki/");
+    }
+
     return toSitePath("modele/");
   }
 
@@ -2501,6 +2616,15 @@ function isProductLastItems(product) {
 document.addEventListener("DOMContentLoaded", function () {
   markSafariBrowser();
   resetPageTransitionState();
+
+  const currentPath = window.location.pathname.toLowerCase();
+  if (currentPath.includes("/pralinki")) {
+    markPralinkiInviteAccess();
+    setProductEntrySource("pralinki");
+  } else if (currentPath.includes("/modele")) {
+    setProductEntrySource("modele");
+  }
+
   setupHamburgerMenu();
   setupBackButtonNavigation();
 
