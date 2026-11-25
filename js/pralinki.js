@@ -289,38 +289,79 @@
 
     const triggerToRestore = lastTrigger;
     lastTrigger = null;
+    window.requestAnimationFrame(syncHotspotsWithArtwork);
     if (restoreFocus && triggerToRestore?.isConnected) {
       triggerToRestore.focus({ preventScroll: true });
     }
+  }
+
+  function resolveObjectPositionOffset(token, freeSpace) {
+    if (!token) return freeSpace / 2;
+    if (token.endsWith("%")) {
+      const ratio = Number.parseFloat(token) / 100;
+      return Number.isFinite(ratio) ? freeSpace * ratio : freeSpace / 2;
+    }
+    if (token.endsWith("px")) {
+      const px = Number.parseFloat(token);
+      return Number.isFinite(px) ? px : freeSpace / 2;
+    }
+    return freeSpace / 2;
   }
 
   function syncHotspotsWithArtwork() {
     if (!artwork || !artworkImage || !hotspotsLayer) return;
 
     const artworkBounds = artwork.getBoundingClientRect();
+    const imageBounds = artworkImage.getBoundingClientRect();
     const imageWidth = artworkImage.naturalWidth;
     const imageHeight = artworkImage.naturalHeight;
 
-    if (!artworkBounds.width || !artworkBounds.height || !imageWidth || !imageHeight) {
+    if (
+      !artworkBounds.width ||
+      !artworkBounds.height ||
+      !imageBounds.width ||
+      !imageBounds.height ||
+      !imageWidth ||
+      !imageHeight
+    ) {
       return;
     }
 
     const coverScale = Math.max(
-      artworkBounds.width / imageWidth,
-      artworkBounds.height / imageHeight,
+      imageBounds.width / imageWidth,
+      imageBounds.height / imageHeight,
     );
     const renderedWidth = imageWidth * coverScale;
     const renderedHeight = imageHeight * coverScale;
 
+    const objectPosition =
+      window.getComputedStyle(artworkImage).objectPosition || "50% 50%";
+    const [posXToken = "50%", posYToken = posXToken] = objectPosition
+      .trim()
+      .split(/\s+/);
+    const offsetX = resolveObjectPositionOffset(
+      posXToken,
+      imageBounds.width - renderedWidth,
+    );
+    const offsetY = resolveObjectPositionOffset(
+      posYToken,
+      imageBounds.height - renderedHeight,
+    );
+
     hotspotsLayer.style.width = `${renderedWidth}px`;
     hotspotsLayer.style.height = `${renderedHeight}px`;
-    hotspotsLayer.style.left = `${(artworkBounds.width - renderedWidth) / 2}px`;
-    hotspotsLayer.style.top = `${(artworkBounds.height - renderedHeight) / 2}px`;
+    hotspotsLayer.style.left = `${imageBounds.left - artworkBounds.left + offsetX}px`;
+    hotspotsLayer.style.top = `${imageBounds.top - artworkBounds.top + offsetY}px`;
   }
 
   if (artwork && artworkImage && hotspotsLayer) {
     artworkImage.addEventListener("load", syncHotspotsWithArtwork);
+    window.addEventListener("load", syncHotspotsWithArtwork);
+    window.addEventListener("pageshow", syncHotspotsWithArtwork);
     window.addEventListener("resize", syncHotspotsWithArtwork, { passive: true });
+    window.visualViewport?.addEventListener("resize", syncHotspotsWithArtwork, {
+      passive: true,
+    });
 
     if (typeof ResizeObserver === "function") {
       const artworkResizeObserver = new ResizeObserver(syncHotspotsWithArtwork);
