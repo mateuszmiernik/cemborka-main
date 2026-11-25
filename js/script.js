@@ -250,13 +250,36 @@ function getOrderSeedProduct() {
   return isProductAvailable(product) ? product : null;
 }
 
-function buildOrderModelOptions(selectedSlug) {
-  const availableProducts = getAvailableProducts();
+function getOrderAvailableProductsByModel() {
+  return getAvailableProducts().reduce((groups, product) => {
+    if (!groups[product.model]) {
+      groups[product.model] = [];
+    }
+    groups[product.model].push(product);
+    return groups;
+  }, {});
+}
 
-  return availableProducts
+function buildOrderModelGroupOptions(selectedModel) {
+  const groups = getOrderAvailableProductsByModel();
+  const modelNames = Object.keys(groups);
+
+  return modelNames
+    .map((modelName) => {
+      const selectedAttr = modelName === selectedModel ? "selected" : "";
+      return `<option value="${modelName}" ${selectedAttr}>${modelName.toUpperCase()}</option>`;
+    })
+    .join("");
+}
+
+function buildOrderColorOptions(modelName, selectedSlug) {
+  const groups = getOrderAvailableProductsByModel();
+  const groupProducts = groups[modelName] || getAvailableProducts();
+
+  return groupProducts
     .map((product) => {
       const selectedAttr = product.slug === selectedSlug ? "selected" : "";
-      return `<option value="${product.slug}" ${selectedAttr}>${getOrderProductLabel(product)}</option>`;
+      return `<option value="${product.slug}" data-full-label="${getOrderProductLabel(product)}" ${selectedAttr}>${product.color.toUpperCase()}</option>`;
     })
     .join("");
 }
@@ -430,7 +453,7 @@ let orderCustomSelectEventsBound = false;
 function closeAllOrderCustomSelects(exceptField) {
   document.querySelectorAll(".order-field-select.is-open").forEach((field) => {
     if (exceptField && field === exceptField) return;
-    field.classList.remove("is-open");
+    field.classList.remove("is-open", "is-dropup");
 
     const trigger = field.querySelector(".order-custom-trigger");
     if (trigger) trigger.setAttribute("aria-expanded", "false");
@@ -453,6 +476,84 @@ function syncOrderCustomSelectUI(selectEl) {
       optionButton.dataset.value === selectEl.value,
     );
   });
+}
+
+function populateOrderCustomSelectOptions(selectEl) {
+  const field = selectEl?.closest(".order-field-select");
+  const menu = field?.querySelector(".order-custom-menu");
+  if (!menu) return;
+
+  menu.innerHTML = "";
+
+  Array.from(selectEl.options).forEach((optionEl) => {
+    const optionButton = document.createElement("button");
+    optionButton.type = "button";
+    optionButton.className = "order-custom-option";
+    optionButton.dataset.value = optionEl.value;
+    optionButton.textContent = optionEl.textContent;
+    optionButton.setAttribute("role", "option");
+
+    if (optionEl.selected) {
+      optionButton.classList.add("is-selected");
+    }
+
+    optionButton.addEventListener("click", () => {
+      selectEl.value = optionEl.value;
+      selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+      closeAllOrderCustomSelects();
+    });
+
+    menu.appendChild(optionButton);
+  });
+}
+
+function updateOrderCustomMenuPlacement(field) {
+  const menu = field?.querySelector(".order-custom-menu");
+  if (!field || !menu) return;
+
+  const rect = field.getBoundingClientRect();
+  const viewportHeight =
+    window.visualViewport?.height || window.innerHeight || 800;
+  const headerEl = document.querySelector(".header");
+  const headerBottom = headerEl
+    ? Math.max(0, headerEl.getBoundingClientRect().bottom)
+    : 0;
+
+  const spaceBelow = viewportHeight - rect.bottom - 16;
+  const spaceAbove = rect.top - headerBottom - 16;
+  const shouldDropUp = spaceBelow < 190 && spaceAbove > spaceBelow;
+
+  field.classList.toggle("is-dropup", shouldDropUp);
+
+  const availableSpace = shouldDropUp ? spaceAbove : spaceBelow;
+  const clampedMaxHeight = Math.max(
+    132,
+    Math.min(280, Math.floor(availableSpace)),
+  );
+  menu.style.maxHeight = `${clampedMaxHeight}px`;
+
+  const selectedOption = menu.querySelector(".order-custom-option.is-selected");
+  if (selectedOption) {
+    window.requestAnimationFrame(() => {
+      const optionTop = selectedOption.offsetTop;
+      const optionBottom = optionTop + selectedOption.offsetHeight;
+      if (optionBottom > menu.clientHeight) {
+        menu.scrollTop = Math.max(
+          0,
+          optionTop - (menu.clientHeight - selectedOption.offsetHeight) / 2,
+        );
+      } else {
+        menu.scrollTop = 0;
+      }
+    });
+  }
+}
+
+function openOrderCustomSelect(field, trigger) {
+  closeAllOrderCustomSelects(field);
+  field.classList.add("is-open");
+  trigger.setAttribute("aria-expanded", "true");
+  updateOrderCustomMenuPlacement(field);
 }
 
 function setupOrderCustomSelect(selectEl) {
@@ -485,37 +586,17 @@ function setupOrderCustomSelect(selectEl) {
   menu.className = "order-custom-menu";
   menu.setAttribute("role", "listbox");
 
-  Array.from(selectEl.options).forEach((optionEl) => {
-    const optionButton = document.createElement("button");
-    optionButton.type = "button";
-    optionButton.className = "order-custom-option";
-    optionButton.dataset.value = optionEl.value;
-    optionButton.textContent = optionEl.textContent;
-    optionButton.setAttribute("role", "option");
+  field.appendChild(trigger);
+  field.appendChild(menu);
 
-    if (optionEl.selected) {
-      optionButton.classList.add("is-selected");
-    }
-
-    optionButton.addEventListener("click", () => {
-      selectEl.value = optionEl.value;
-      selectEl.dispatchEvent(new Event("change", { bubbles: true }));
-      closeAllOrderCustomSelects();
-    });
-
-    menu.appendChild(optionButton);
-  });
+  populateOrderCustomSelectOptions(selectEl);
 
   trigger.addEventListener("click", () => {
     const isOpen = field.classList.contains("is-open");
-    closeAllOrderCustomSelects(field);
-
     if (!isOpen) {
-      field.classList.add("is-open");
-      trigger.setAttribute("aria-expanded", "true");
+      openOrderCustomSelect(field, trigger);
     } else {
-      field.classList.remove("is-open");
-      trigger.setAttribute("aria-expanded", "false");
+      closeAllOrderCustomSelects();
     }
   });
 
@@ -532,17 +613,12 @@ function setupOrderCustomSelect(selectEl) {
     ) {
       event.preventDefault();
       if (!field.classList.contains("is-open")) {
-        closeAllOrderCustomSelects(field);
-        field.classList.add("is-open");
-        trigger.setAttribute("aria-expanded", "true");
+        openOrderCustomSelect(field, trigger);
       }
     }
   });
 
   selectEl.addEventListener("change", () => syncOrderCustomSelectUI(selectEl));
-
-  field.appendChild(trigger);
-  field.appendChild(menu);
 
   syncOrderCustomSelectUI(selectEl);
   selectEl.dataset.customized = "true";
@@ -560,19 +636,51 @@ function initializeOrderCustomSelects(root) {
         closeAllOrderCustomSelects();
       }
     });
+    window.addEventListener(
+      "resize",
+      () => {
+        const openField = document.querySelector(".order-field-select.is-open");
+        if (openField) {
+          updateOrderCustomMenuPlacement(openField);
+        }
+      },
+      { passive: true },
+    );
     orderCustomSelectEventsBound = true;
   }
 }
 
 function createOrderItemRow(selectedSlug, quantity) {
+  const groups = getOrderAvailableProductsByModel();
+  const modelNames = Object.keys(groups);
+  const selectedProduct =
+    (selectedSlug && getProductBySlug(selectedSlug)) || null;
+  const resolvedModel =
+    selectedProduct && groups[selectedProduct.model]
+      ? selectedProduct.model
+      : modelNames[0] || "";
+  const groupProducts = groups[resolvedModel] || [];
+  const resolvedSlug = groupProducts.some(
+    (product) => product.slug === selectedSlug,
+  )
+    ? selectedSlug
+    : groupProducts[0]?.slug || "";
+
   const row = document.createElement("div");
   row.className = "order-item-row";
 
   row.innerHTML = `
-    <div class="order-field order-field-select">
+    <div class="order-field order-field-select order-model-group-field">
       <label>Model</label>
+      <select class="order-model-group-select" required>
+        ${buildOrderModelGroupOptions(resolvedModel)}
+      </select>
+      <span class="order-select-icon material-symbols-outlined" aria-hidden="true">keyboard_arrow_down</span>
+    </div>
+    <div class="order-field order-field-select order-color-field">
+      <label>Kolor</label>
       <select class="order-model-select" name="orderModel[]" required>
-        ${buildOrderModelOptions(selectedSlug)}
+        ${buildOrderColorOptions(resolvedModel, resolvedSlug)}
       </select>
       <span class="order-select-icon material-symbols-outlined" aria-hidden="true">keyboard_arrow_down</span>
     </div>
@@ -587,6 +695,26 @@ function createOrderItemRow(selectedSlug, quantity) {
       <span class="order-icon material-symbols-outlined" aria-hidden="true">close</span>
     </button>
   `;
+
+  const groupSelect = row.querySelector(".order-model-group-select");
+  const colorSelect = row.querySelector(".order-model-select");
+
+  if (groupSelect && colorSelect) {
+    groupSelect.addEventListener("change", () => {
+      const nextModel = groupSelect.value;
+      const nextGroupProducts =
+        getOrderAvailableProductsByModel()[nextModel] || [];
+      const nextSlug = nextGroupProducts[0]?.slug || "";
+
+      colorSelect.innerHTML = buildOrderColorOptions(nextModel, nextSlug);
+      if (nextSlug) {
+        colorSelect.value = nextSlug;
+      }
+      populateOrderCustomSelectOptions(colorSelect);
+      syncOrderCustomSelectUI(colorSelect);
+      colorSelect.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  }
 
   return row;
 }
@@ -744,10 +872,14 @@ function buildOrderItemsPayload(form) {
       const modelSelect = row.querySelector(".order-model-select");
       const quantitySelect = row.querySelector(".order-quantity-select");
 
-      const modelLabel =
-        modelSelect?.options[modelSelect.selectedIndex]?.textContent?.trim() ||
-        "";
+      const selectedOption = modelSelect?.options[modelSelect.selectedIndex];
       const modelSlug = modelSelect?.value || "";
+      const matchedProduct = modelSlug ? getProductBySlug(modelSlug) : null;
+      const modelLabel = matchedProduct
+        ? getOrderProductLabel(matchedProduct)
+        : selectedOption?.dataset.fullLabel ||
+          selectedOption?.textContent?.trim() ||
+          "";
       const quantityValue = quantitySelect?.value || "";
 
       return {
