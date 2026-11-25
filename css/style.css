@@ -2064,8 +2064,32 @@ body.product-lightbox-open {
 .order-item-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content 1rem;
-  gap: .625rem;
+  column-gap: .625rem;
   align-items: end;
+}
+
+.order-model-group-field {
+  grid-column: 1 / -1;
+  margin-bottom: 0.95rem;
+}
+
+@media (max-width: 679px) {
+  .order-item-row + .order-item-row {
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(251, 223, 203, 0.22);
+  }
+}
+
+@media (min-width: 680px) {
+  .order-item-row {
+    grid-template-columns: minmax(8.25rem, 0.68fr) minmax(0, 1.32fr) max-content 1.25rem;
+    gap: .75rem;
+  }
+
+  .order-model-group-field {
+    grid-column: auto;
+    margin-bottom: 1.4rem;
+  }
 }
 
 .order-field {
@@ -2209,16 +2233,45 @@ body.product-lightbox-open {
   transition: border-bottom-color 0.18s ease, border-bottom-width 0.18s ease;
 }
 
+.order-field-select.is-open {
+  z-index: 60;
+}
+
+.order-field:not(.order-quantity-field) .order-custom-value {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .order-custom-menu {
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
   display: none;
+  max-height: min(17.5rem, 48vh);
+  max-height: min(17.5rem, 48dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   background: var(--bg-color);
   border: 1px solid var(--text-color);
   border-top: none;
+  box-shadow: 0 0.75rem 1.75rem rgba(0, 0, 0, 0.35);
   z-index: 40;
+}
+
+.order-field-select.is-dropup .order-custom-menu {
+  top: auto;
+  bottom: calc(100% + 0.15rem);
+  border-top: 1px solid var(--text-color);
+}
+
+.order-quantity-field .order-custom-menu {
+  min-width: 100%;
+  width: max-content;
+  right: auto;
 }
 
 .order-custom-option {
@@ -2510,8 +2563,8 @@ body.product-lightbox-open {
   }
 
   .order-item-row {
-    grid-template-columns: minmax(0, 1fr) max-content 1.5rem;
-    gap: .75rem;
+    grid-template-columns: minmax(9rem, 0.68fr) minmax(0, 1.32fr) max-content 1.5rem;
+    gap: .875rem;
   }
 
   .order-subtitle {
