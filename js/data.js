@@ -83,7 +83,7 @@ function buildModelDescription(model, materialType) {
   // }
 
   function buildMaterialDetails(materialType) {
-  const whyPolyesterText = 'Szyjemy z końcówek kolekcji tkanin oraz tzw. deadstocków. To właśnie dlatego nasze torby powstają w krótkich seriach. Świadomie dajemy drugie życie materiałom, które już wyprodukowano. Dzięki temu działamy w zrównoważony sposób. Wykorzystujemy tkaniny pochodzące z UE.';
+  const whyPolyesterText = 'Ten model uszyliśmy z końcówek kolekcji tkanin oraz tzw. deadstocków. Dlatego większość naszych modeli powstało w limitowanym nakładzie. Świadomie dajemy drugie życie materiałom, które już wyprodukowano. Dzięki temu działamy w zrównoważony sposób. Wykorzystana tkanina pochodzi z UE.';
 
   // Dynamiczny skład w zależności od typu materiału
   const composition = materialType === 'morowa-mix' 
@@ -130,7 +130,7 @@ const pralinkaTaftowaContent = {
   material: `
     <p style="margin: 0 0 8px 0;"><strong>Skład:</strong> poliester + bawełna</p>
     <p style="margin: 0 0 8px 0;">Torba stworzona z tafty poliestrowej, która opalizuje na kilka odcieni - jej barwa zależy od kąta padania światła.</p>
-    <p class="material-polyester-copy">Szyjemy z końcówek kolekcji tkanin oraz tzw. deadstocków. To właśnie dlatego nasze torby powstają w krótkich seriach. Świadomie dajemy drugie życie materiałom, które już wyprodukowano. Dzięki temu działamy w zrównoważony sposób. Wykorzystujemy tkaniny pochodzące z UE.</p>
+    <p class="material-polyester-copy">Ten model uszyliśmy z końcówek kolekcji tkanin oraz tzw. deadstocków. Dlatego większość naszych modeli powstało w limitowanym nakładzie. Świadomie dajemy drugie życie materiałom, które już wyprodukowano. Dzięki temu działamy w zrównoważony sposób. Wykorzystana tkanina pochodzi z UE.</p>
   `,
   care: `W przypadku zabrudzenia czyścić na sucho (rolką lub szczotką). Miejscowe plamy usuń lekko wilgotną ściereczką i łagodnym mydłem. Nie pierz w pralce. W razie zamoczenia susz równomiernie.`,
 };
