@@ -91,6 +91,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.cemborka.com/produkt/?slug=faworytka-pieprz</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.cemborka.com/produkt/?slug=faworytka-szafirka</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.cemborka.com/produkt/?slug=faworytka-laskowa</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.cemborka.com/produkt/?slug=pralinka-zurawina</loc>
     <lastmod>2026-11-11</lastmod>
     <changefreq>weekly</changefreq>

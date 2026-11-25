@@ -1,5 +1,24 @@
+const DETECTED_SITE_BASE_PATH = (() => {
+  if (typeof document === "undefined" || !document.currentScript?.src) {
+    return null;
+  }
+
+  try {
+    const scriptRootUrl = new URL("../", document.currentScript.src);
+    return scriptRootUrl.pathname.endsWith("/")
+      ? scriptRootUrl.pathname
+      : `${scriptRootUrl.pathname}/`;
+  } catch {
+    return null;
+  }
+})();
+
 function getSiteBasePath() {
   if (typeof window === "undefined") return "/";
+
+  if (DETECTED_SITE_BASE_PATH) {
+    return DETECTED_SITE_BASE_PATH;
+  }
 
   if (/github\.io$/i.test(window.location.hostname)) {
     const segments = window.location.pathname.split("/").filter(Boolean);
@@ -1240,6 +1259,17 @@ function renderProductDetail() {
     return;
   }
 
+  document.title = `${product.model} ${product.color} - CEMBORKA`;
+  const canonicalUrl = `https://www.cemborka.com/produkt/?slug=${encodeURIComponent(product.slug)}`;
+  const canonicalLink = document.getElementById("canonicalLink");
+  if (canonicalLink instanceof HTMLLinkElement) {
+    canonicalLink.href = canonicalUrl;
+  }
+  const ogUrlMeta = document.getElementById("ogUrlMeta");
+  if (ogUrlMeta instanceof HTMLMetaElement) {
+    ogUrlMeta.content = canonicalUrl;
+  }
+
   const container = document.getElementById("productContainer");
   container.innerHTML = ""; // Zawsze czyść kontener
 
@@ -2253,6 +2283,10 @@ function getParentPageUrl() {
     return toSitePath();
   }
 
+  if (path.includes("/regulamin") || path.includes("/polityka-prywatnosci")) {
+    return toSitePath();
+  }
+
   return null;
 }
 
@@ -2460,7 +2494,7 @@ function markSafariBrowser() {
 // LastItems
 
 function isProductLastItems(product) {
-  return isProductAvailable(product) && product.isProductLastItems === true;
+  return isProductAvailable(product) && product.isLastItems === true;
 }
 
 // Polepsz nawigację wstecz
@@ -2469,8 +2503,6 @@ document.addEventListener("DOMContentLoaded", function () {
   resetPageTransitionState();
   setupHamburgerMenu();
   setupBackButtonNavigation();
-
-  if (event.persisted) return;
 
   // Uruchomienie renderowania po załadowaniu DOM
   if (document.getElementById("productContainer")) {
@@ -2512,9 +2544,9 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener("resize", syncDesktopGalleryArrowOffsets);
 
   window.addEventListener("pageshow", function (event) {
-    resetPageTransitionState();
-    if (event.persisted) return;
+    if (!event.persisted) return;
 
+    resetPageTransitionState();
     if (document.getElementById("productContainer")) renderProductDetail();
     if (document.getElementById("orderFormContainer")) renderOrderForm();
     if (document.getElementById("modelsContainer")) renderModels();
