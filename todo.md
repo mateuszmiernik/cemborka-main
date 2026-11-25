@@ -20,18 +20,18 @@ KARUZELA PRALINKI:
 PODSTRONA MODELE:
 ~~-> NOWE ZDJECIA --> galleryImages: -1.webp, -main.webp, potem wymiarowanie 1 i 2~~
 *--> na pralinkach cofanie sie nie na MODELE tylko PRALINKI
---> ceny promocyjne
+~~--> ceny promocyjne~~
 
 podstrona konkretnego modelu:
 ~~-> zdjecie jedno jest za duzo, ma byc jak w faworytkach np. ze rozmiary sa zawsze takie same (nadal to smao)~~
 ~~-> przy zoomie robi sie ramka jakby focus~~
--> jak robie sobie scroll - duzo i potem + to wgle traci tresc
+~~-> jak robie sobie scroll - duzo i potem + to wgle traci tresc~~
 ~~-> dodac nowe zdjecia wymiarowanie (sprwadzic czy ai cos zrobil ze nie dziala jak powinno)~~
 
 
--> WYKASOWAC folder PLIKI oraz WIZUALIZACJE
--> konsola bledy
--> zapytac, zeby sprawdzil czy wszystko jest w porzadku, czy czegos nie brakuje. czy widzi jakies krytyczne bledy
+~~-> WYKASOWAC folder PLIKI oraz WIZUALIZACJE~~
+~~-> konsola bledy~~
+~~-> zapytac, zeby sprawdzil czy wszystko jest w porzadku, czy czegos nie brakuje. czy widzi jakies krytyczne bledy~~
 
 
 formularz:

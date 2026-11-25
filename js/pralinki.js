@@ -121,7 +121,7 @@
           <del><span class="visually-hidden">Cena regularna: </span>${formatPrice(regularPrice)}</del>
           <strong><span class="visually-hidden">Cena: </span>${formatPrice(price)}</strong>
         </div>
-        <span class="pralinki-card-price-note">CENA PREORDER<br>TYLKO DO<br>29.11.2026 r.</span>
+        <span class="pralinki-card-price-note">CENA PREORDER<br>TYLKO DO<br>30.11.2026 r.</span>
       `;
     } else if (price !== null) {
       priceNode.innerHTML = `

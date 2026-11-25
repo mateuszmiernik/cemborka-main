@@ -3070,7 +3070,7 @@ body.pralinki-selection-open {
   border-radius: clamp(1rem, 1.6vw, 1.55rem);
   background:
     radial-gradient(ellipse at 50% 44%, rgba(92, 25, 45, 0.2), transparent 68%),
-    url("../images/PLIKI/T%C5%81O.webp") center / cover no-repeat,
+    url("../images/pralinki/pralinki-tlo.png") center / cover no-repeat,
     #220711;
   box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.2);
 }
