@@ -109,7 +109,7 @@ function buildBuyButtonMarkup(product) {
     return '<span class="buy-button is-disabled" aria-disabled="true">KUP</span>';
   }
 
-  return `<a href="${toSitePath("zamowienie/")}?slug=${encodeURIComponent(product.slug)}" class="buy-button">KUP</a>`;
+  return `<a href="${toSitePath("zamowienie/")}?slug=${encodeURIComponent(product.slug)}" class="buy-button" data-buy-slug="${product.slug}">KUP</a>`;
 }
 
 // Renderowanie listy modeli
@@ -296,6 +296,7 @@ function buildOrderQuantityOptions(selectedQuantity) {
 }
 
 const ORDER_FORM_DRAFT_STORAGE_KEY = "cemborka-order-form-draft";
+const ORDER_FORM_FRESH_SEED_STORAGE_KEY = "cemborka-order-fresh-seed";
 
 function canUseSessionStorage() {
   try {
@@ -305,6 +306,22 @@ function canUseSessionStorage() {
     );
   } catch {
     return false;
+  }
+}
+
+function consumeOrderFreshSeedSlug() {
+  if (!canUseSessionStorage()) return null;
+
+  try {
+    const slug = window.sessionStorage.getItem(
+      ORDER_FORM_FRESH_SEED_STORAGE_KEY,
+    );
+    if (slug) {
+      window.sessionStorage.removeItem(ORDER_FORM_FRESH_SEED_STORAGE_KEY);
+    }
+    return slug || null;
+  } catch {
+    return null;
   }
 }
 
@@ -334,7 +351,10 @@ function writeOrderFormDraft(form) {
   const customerPhone = form.querySelector("#customerPhone");
   const orderConsent = form.querySelector("#orderConsent");
 
+  const seedProduct = getOrderSeedProduct();
+
   const draft = {
+    seedSlug: seedProduct?.slug || "",
     items: buildOrderItemsPayload(form).map((item) => ({
       slug: item.modelSlug,
       quantity: item.quantity,
@@ -700,6 +720,13 @@ function createOrderItemRow(selectedSlug, quantity) {
   const colorSelect = row.querySelector(".order-model-select");
 
   if (groupSelect && colorSelect) {
+    if (resolvedModel) {
+      groupSelect.value = resolvedModel;
+    }
+    if (resolvedSlug) {
+      colorSelect.value = resolvedSlug;
+    }
+
     groupSelect.addEventListener("change", () => {
       const nextModel = groupSelect.value;
       const nextGroupProducts =
@@ -1050,14 +1077,23 @@ function renderOrderForm() {
   const addRowButton = document.getElementById("addOrderRow");
   const orderForm = document.getElementById("orderForm");
   const orderDraft = readOrderFormDraft();
+  const freshSeedSlug = consumeOrderFreshSeedSlug();
+  const shouldUseSeedProduct =
+    freshSeedSlug === initialProduct.slug ||
+    !orderDraft ||
+    orderDraft.seedSlug !== initialProduct.slug;
 
-  getOrderDraftItems(orderDraft, initialProduct.slug).forEach((item) => {
+  getOrderDraftItems(
+    shouldUseSeedProduct ? null : orderDraft,
+    initialProduct.slug,
+  ).forEach((item) => {
     itemsContainer.appendChild(createOrderItemRow(item.slug, item.quantity));
   });
 
   initializeOrderCustomSelects(container);
   applyOrderFormDraft(orderForm, orderDraft);
   updateOrderRemoveButtonsState();
+  writeOrderFormDraft(orderForm);
 
   addRowButton.addEventListener("click", () => {
     const newRow = createOrderItemRow(availableProducts[0].slug, 1);
@@ -2395,6 +2431,30 @@ document.addEventListener("DOMContentLoaded", function () {
   if (document.getElementById("modelsContainer")) {
     renderModels();
   }
+
+  document.addEventListener(
+    "click",
+    function (clickEvent) {
+      const buyLink =
+        clickEvent.target instanceof Element
+          ? clickEvent.target.closest(".buy-button[data-buy-slug]")
+          : null;
+      if (!buyLink) return;
+
+      const buySlug = buyLink.getAttribute("data-buy-slug");
+      if (buySlug && canUseSessionStorage()) {
+        try {
+          window.sessionStorage.setItem(
+            ORDER_FORM_FRESH_SEED_STORAGE_KEY,
+            buySlug,
+          );
+        } catch {
+          // Ignorujemy błąd zapisu w sessionStorage.
+        }
+      }
+    },
+    { capture: true },
+  );
 
   window.addEventListener("resize", syncDesktopGalleryArrowOffsets);
 
