@@ -1871,28 +1871,6 @@ body.product-lightbox-open {
   }
 }
 
-@media (min-width: 1024px) and (max-height: 980px) {
-  .cta-container {
-    bottom: min(9%, 6rem);
-  }
-}
-
-@media (min-width: 1024px) and (max-height: 900px) {
-  .cta-container {
-    bottom: min(8%, 5.5rem);
-  }
-}
-
-@media (min-width: 1024px) and (max-height: 820px) {
-  .cta-container {
-    bottom: min(6%, 4.5rem);
-  }
-
-  html.is-safari .cta-container {
-    bottom: min(20%, 10rem);
-  }
-}
-
 /* --- DEFAULT HIDE FOR DESKTOP LAYOUT --- */
 /* This rule ensures the desktop-specific grid is not visible on mobile */
 .product-layout-grid {
@@ -3667,6 +3645,28 @@ html.is-iphone .pralinki-product-card[data-product-slug="pralinka-malwa"] {
 @media (min-width: 901px) and (max-height: 823px) {
   .pralinki-artwork-image {
     object-position: 50% 55%;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 980px) {
+  .cta-container {
+    bottom: min(9%, 6rem);
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 900px) {
+  .cta-container {
+    bottom: min(8%, 5.5rem);
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 820px) {
+  .cta-container {
+    bottom: min(6%, 4.5rem);
+  }
+
+  html.is-safari .cta-container {
+    bottom: min(20%, 10rem);
   }
 }
 
