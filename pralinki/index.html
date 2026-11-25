@@ -18,32 +18,25 @@
     <meta property="og:url" content="https://www.cemborka.com/pralinki/">
     <meta property="og:image" content="https://www.cemborka.com/images/PLIKI/ZDJECIE%20PUDE%C5%81KO.webp">
     <meta property="og:image:alt" content="Pudełko kolekcji Pralinki CEMBORKA z sześcioma torebkami">
-    <script>
-      (function() {
-        var isGithub = /github\.io$/i.test(window.location.hostname);
-        var basePath = isGithub ? '/cemborka-main/' : '/';
-        document.write('<base href="' + window.location.origin + basePath + '">');
-      })();
-    </script>
-    <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96">
-    <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
-    <link rel="shortcut icon" href="favicon/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="../favicon/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+    <link rel="shortcut icon" href="../favicon/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="CEMBORKA">
-    <link rel="manifest" href="favicon/site.webmanifest">
+    <link rel="manifest" href="../favicon/site.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=close" />
-    <link rel="stylesheet" href="css/style.css?v=19">
+    <link rel="stylesheet" href="../css/style.css?v=22">
 </head>
 <body class="pralinki-page">
     <header class="header">
         <div class="header-container">
             <button class="back-button" type="button" aria-label="Wróć na stronę główną">
-                <img src="images/back-icon.png" alt="" class="back-icon">
+                <img src="../images/back-icon.png" alt="" class="back-icon">
             </button>
-            <a href="./" class="logo" aria-label="CEMBORKA — strona główna">
-                <img src="images/logo.png" alt="CEMBORKA">
+            <a href="../" class="logo" aria-label="CEMBORKA — strona główna">
+                <img src="../images/logo.png" alt="CEMBORKA">
             </a>
             <button class="menu-button" aria-label="Menu" aria-expanded="false" type="button">
                 <span></span>
@@ -58,9 +51,9 @@
         <section class="pralinki-collection" id="pralinkiCollectionView" aria-label="Kolekcja Pralinki — wybierz torebkę">
             <div class="pralinki-artwork">
                 <picture class="pralinki-artwork-picture">
-                    <source media="(max-width: 700px)" srcset="images/pralinki-kolekcja-mobilka.webp">
+                    <source media="(max-width: 700px)" srcset="../images/pralinki-kolekcja-mobilka.webp">
                     <img
-                        src="images/pralinki-hero.webp"
+                        src="../images/pralinki-hero.webp"
                         alt="Kolekcja Pralinki: sześć małych torebek w pudełku"
                         class="pralinki-artwork-image"
                         width="3730"
@@ -88,18 +81,18 @@
         </button>
         <div class="pralinki-carousel" role="group" aria-label="Karuzela wariantów torebki Pralinka">
             <button class="pralinki-carousel-arrow pralinki-carousel-arrow--previous" id="pralinkiCarouselPrevious" type="button" aria-label="Poprzednia torebka">
-                <img src="images/back-icon.png" alt="" class="back-icon">
+                <img src="../images/back-icon.png" alt="" class="back-icon">
             </button>
             <div class="pralinki-carousel-track" id="pralinkiCarouselTrack" aria-live="off"></div>
             <button class="pralinki-carousel-arrow pralinki-carousel-arrow--next" id="pralinkiCarouselNext" type="button" aria-label="Następna torebka">
-                <img src="images/back-icon.png" alt="" class="back-icon back-icon-next">
+                <img src="../images/back-icon.png" alt="" class="back-icon back-icon-next">
             </button>
         </div>
         <p class="visually-hidden pralinki-carousel-status" id="pralinkiCarouselStatus" aria-live="polite"></p>
     </section>
 
-    <script src="js/data.js?v=7"></script>
-    <script src="js/script.js?v=7"></script>
-    <script src="js/pralinki.js?v=12"></script>
+    <script src="../js/data.js?v=8"></script>
+    <script src="../js/script.js?v=12"></script>
+    <script src="../js/pralinki.js?v=13"></script>
 </body>
 </html>
