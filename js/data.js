@@ -429,6 +429,7 @@ const products = [
     galleryImages: [
       '/images/pralinki/pralinka-zurawina-1.webp',
       '/images/pralinki/pralinka-zurawina-main.webp',
+      '/images/pralinki-kolekcja-mobilka.webp',
       '/images/pralinki/wymiarowanie_pralinka_1.png',
       '/images/pralinki/wymiarowanie_pralinka_2.png',
     ],
@@ -453,6 +454,7 @@ const products = [
     galleryImages: [
       '/images/pralinki/pralinka-wisnia-1.webp',
       '/images/pralinki/pralinka-wisnia-main.webp',
+      '/images/pralinki-kolekcja-mobilka.webp',
       '/images/pralinki/wymiarowanie_pralinka_1.png',
       '/images/pralinki/wymiarowanie_pralinka_2.png',
     ],
@@ -477,6 +479,7 @@ const products = [
     galleryImages: [
       '/images/pralinki/pralinka-makowka-1.webp',
       '/images/pralinki/pralinka-makowka-main.webp',
+      '/images/pralinki-kolekcja-mobilka.webp',
       '/images/pralinki/wymiarowanie_pralinka_1.png',
       '/images/pralinki/wymiarowanie_pralinka_2.png',
     ],
@@ -501,6 +504,7 @@ const products = [
     galleryImages: [
       '/images/pralinki/pralinka-mieta-1.webp',
       '/images/pralinki/pralinka-mieta-main.webp',
+      '/images/pralinki-kolekcja-mobilka.webp',
       '/images/pralinki/wymiarowanie_pralinka_1.png',
       '/images/pralinki/wymiarowanie_pralinka_2.png',
     ],
@@ -525,6 +529,7 @@ const products = [
     galleryImages: [
       '/images/pralinki/pralinka-landrynka-1.webp',
       '/images/pralinki/pralinka-landrynka-main.webp',
+      '/images/pralinki-kolekcja-mobilka.webp',
       '/images/pralinki/wymiarowanie_pralinka_1.png',
       '/images/pralinki/wymiarowanie_pralinka_2.png',
     ],
@@ -549,6 +554,7 @@ const products = [
     galleryImages: [
       '/images/pralinki/pralinka-sliwka-1.webp',
       '/images/pralinki/pralinka-sliwka-main.webp',
+      '/images/pralinki-kolekcja-mobilka.webp',
       '/images/pralinki/wymiarowanie_pralinka_1.png',
       '/images/pralinki/wymiarowanie_pralinka_2.png',
     ],
@@ -573,6 +579,7 @@ const products = [
     galleryImages: [
       '/images/pralinki/pralinka-malwa-1.webp',
       '/images/pralinki/pralinka-malwa-main.webp',
+      '/images/pralinki-kolekcja-mobilka.webp',
       '/images/pralinki/wymiarowanie_pralinka_1.png',
       '/images/pralinki/wymiarowanie_pralinka_2.png',
     ],
