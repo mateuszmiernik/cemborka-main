@@ -594,7 +594,7 @@ const products = [
 // Flaga publicznej premiery kolekcji Pralinki:
 // false = zamknięta promocja dostępna wyłącznie z bezpośredniego linku /pralinki/
 // true  = pełna, publiczna premiera kolekcji na całej stronie
-const PRALINKI_PUBLIC_LAUNCH = false;
+const PRALINKI_PUBLIC_LAUNCH = true;
 
 // Konfiguracja wysylki formularza zamowienia.
 // Ustaw endpoint Cloudflare Worker (patrz backend/order-worker.js).
