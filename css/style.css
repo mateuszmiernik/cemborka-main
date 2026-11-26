@@ -486,14 +486,22 @@ body.legal-page {
   letter-spacing: 0.02em;
 }
 
+.legal-subtitle a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 1px;
+  transition: opacity 0.2s ease;
+}
+
+.legal-subtitle a:hover,
+.legal-subtitle a:focus-visible {
+  opacity: 0.5;
+}
+
 .legal-divider {
   width: 100%;
   margin: 1.125rem 0 1.3rem;
   border-top: 1px solid var(--text-color);
-}
-
-.privacy-policy-page .legal-divider {
-  margin-top: 0.875rem;
 }
 
 .legal-content {
@@ -514,27 +522,55 @@ body.legal-page {
 }
 
 .legal-section h2 {
-  margin-bottom: 0.1875rem;
+  margin-bottom: 0.35rem;
   font-size: 1rem;
   font-weight: 100;
   line-height: 1.15;
   text-transform: uppercase;
 }
 
+.legal-section h3 {
+  margin-top: 0.9rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.025rem;
+}
+
+.legal-section strong {
+  font-weight: 400;
+}
+
 .legal-section p,
 .legal-section li {
   font-size: 0.875rem;
-  line-height: 1.25;
+  line-height: 1.32;
   letter-spacing: .0313rem;
 }
 
 .legal-section p + p {
+  margin-top: 0.45rem;
+}
+
+.legal-section ol {
   margin-top: 0.25rem;
+  padding-left: 1.35rem;
 }
 
 .legal-section ul {
-  margin-top: 0.875rem;
+  margin-top: 0.55rem;
   padding-left: 1.35rem;
+}
+
+.legal-section li > ul {
+  margin-top: 0.35rem;
+  margin-bottom: 0.15rem;
+}
+
+.legal-section ul + p,
+.legal-section ol + p {
+  margin-top: 0.65rem;
 }
 
 .legal-section li + li {
@@ -542,12 +578,34 @@ body.legal-page {
 }
 
 .legal-section a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 1px;
   transition: opacity 0.2s ease;
 }
 
 .legal-section a:hover,
 .legal-section a:focus-visible {
   opacity: 0.5;
+}
+
+.legal-attachment {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(251, 223, 203, 0.35);
+}
+
+.legal-form-block {
+  margin-top: 0.75rem;
+}
+
+.legal-dots {
+  display: block;
+  max-width: 100%;
+  margin-top: 0.2rem;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0.75;
 }
 
 .legal-footer {
@@ -669,10 +727,6 @@ body.legal-page {
     margin: 1.5rem auto 1.2rem;
   }
 
-  .privacy-policy-page .legal-divider {
-    margin-top: 1.125rem;
-  }
-
   .legal-content,
   .legal-footer {
     width: min(100%, 54rem);
@@ -685,13 +739,20 @@ body.legal-page {
   }
 
   .legal-section + .legal-section {
-    margin-top: 1.45rem;
+    margin-top: 1.55rem;
   }
 
   .legal-section h2 {
-    margin-bottom: 0.125rem;
+    margin-bottom: 0.35rem;
     font-size: 1.125rem;
     letter-spacing: 0.045em;
+  }
+
+  .legal-section h3 {
+    margin-top: 1rem;
+    margin-bottom: 0.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
   }
 
   .legal-section p,
