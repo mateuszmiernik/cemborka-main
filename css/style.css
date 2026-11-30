@@ -1636,6 +1636,10 @@ body.product-lightbox-open {
     margin-top: 10px;
     font-size: 2rem;
   }
+
+  .purchase-section .product-prices .price {
+    margin-top: -0.75rem;
+  }
 }
 
 .price {
@@ -1643,7 +1647,6 @@ body.product-lightbox-open {
   color: var(--accent-red);
   letter-spacing: 0.05rem;
   /* font-weight: 300; */
-  margin-top: -0.75rem
 }
 
 .buy-button {
@@ -3269,7 +3272,7 @@ body.pralinki-selection-open {
   z-index: 2;
   display: grid;
   flex: 0 0 auto;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+  grid-template-columns: max-content minmax(0, 1fr);
   align-items: center;
   gap: clamp(0.35rem, 0.8vw, 0.85rem);
   min-height: var(--pralinki-card-footer-height);
@@ -3278,10 +3281,8 @@ body.pralinki-selection-open {
 }
 
 .pralinki-card-price {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
+  display: flex;
   align-items: center;
-  column-gap: clamp(0.5rem, 0.9vw, 0.9rem);
   min-width: 0;
   padding: 0.35rem 0;
 }
@@ -3688,7 +3689,7 @@ html.is-iphone .pralinki-product-card[data-product-slug="pralinka-malwa"] {
   }
 
   .pralinki-product-card-footer {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+    grid-template-columns: max-content minmax(0, 1fr);
     gap: 0.4rem;
     min-height: var(--pralinki-card-footer-height);
     margin-right: 0.75rem;

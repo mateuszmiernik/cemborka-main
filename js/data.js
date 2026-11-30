@@ -413,7 +413,6 @@ const products = [
     delivery: buildDeliveryDetails('Faworytka'),
     care: 'W przypadku zabrudzenia czyścić na sucho (rolką lub szczotką). Miejscowe plamy usuń lekko wilgotną ściereczką i łagodnym mydłem. Nie pierz w pralce. W razie zamoczenia susz równomiernie.',
   },
-  // Dla Pralinek `price` to cena promocyjna, a `regularPrice` to cena regularna.
   {
     id: 'pralinka-zurawina',
     slug: 'pralinka-zurawina',
@@ -423,8 +422,7 @@ const products = [
     isPermanentlyUnavailable: false,
     isLastItems: false,
     materialType: '',
-    price: 455,
-    regularPrice: 479,
+    price: 479,
     mainImage: '/images/pralinki/pralinka-zurawina-main.webp',
     galleryImages: [
       '/images/pralinki/pralinka-zurawina-1.webp',
@@ -448,8 +446,7 @@ const products = [
     isPermanentlyUnavailable: false,
     isLastItems: false,
     materialType: '',
-    price: 455,
-    regularPrice: 479,
+    price: 479,
     mainImage: '/images/pralinki/pralinka-wisnia-main.webp',
     galleryImages: [
       '/images/pralinki/pralinka-wisnia-1.webp',
@@ -473,8 +470,7 @@ const products = [
     isPermanentlyUnavailable: false,
     isLastItems: false,
     materialType: '',
-    price: 455,
-    regularPrice: 479,
+    price: 479,
     mainImage: '/images/pralinki/pralinka-makowka-main.webp',
     galleryImages: [
       '/images/pralinki/pralinka-makowka-1.webp',
@@ -498,8 +494,7 @@ const products = [
     isPermanentlyUnavailable: false,
     isLastItems: false,
     materialType: '',
-    price: 455,
-    regularPrice: 479,
+    price: 479,
     mainImage: '/images/pralinki/pralinka-mieta-main.webp',
     galleryImages: [
       '/images/pralinki/pralinka-mieta-1.webp',
@@ -523,8 +518,7 @@ const products = [
     isPermanentlyUnavailable: false,
     isLastItems: false,
     materialType: '',
-    price: 455,
-    regularPrice: 479,
+    price: 479,
     mainImage: '/images/pralinki/pralinka-landrynka-main.webp',
     galleryImages: [
       '/images/pralinki/pralinka-landrynka-1.webp',
@@ -548,8 +542,7 @@ const products = [
     isPermanentlyUnavailable: false,
     isLastItems: false,
     materialType: '',
-    price: 410,
-    regularPrice: 439,
+    price: 439,
     mainImage: '/images/pralinki/pralinka-sliwka-main.webp',
     galleryImages: [
       '/images/pralinki/pralinka-sliwka-1.webp',
@@ -573,8 +566,7 @@ const products = [
     isPermanentlyUnavailable: false,
     isLastItems: false,
     materialType: '',
-    price: 410,
-    regularPrice: 439,
+    price: 439,
     mainImage: '/images/pralinki/pralinka-malwa-main.webp',
     galleryImages: [
       '/images/pralinki/pralinka-malwa-1.webp',
