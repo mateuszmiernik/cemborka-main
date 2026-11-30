@@ -108,22 +108,10 @@
   function createPriceMarkup(product) {
     const productData = getProductData(product);
     const price = Number.isFinite(productData?.price) ? productData.price : null;
-    const regularPrice = Number.isFinite(productData?.regularPrice)
-      ? productData.regularPrice
-      : null;
-    const hasDiscount = price !== null && regularPrice !== null && regularPrice > price;
     const priceNode = document.createElement("div");
     priceNode.className = "pralinki-card-price";
 
-    if (hasDiscount) {
-      priceNode.innerHTML = `
-        <div class="pralinki-card-price-values">
-          <del><span class="visually-hidden">Cena regularna: </span>${formatPrice(regularPrice)}</del>
-          <strong><span class="visually-hidden">Cena: </span>${formatPrice(price)}</strong>
-        </div>
-        <span class="pralinki-card-price-note">CENA PREORDER<br>TYLKO DO<br>30.11.2026 r.</span>
-      `;
-    } else if (price !== null) {
+    if (price !== null) {
       priceNode.innerHTML = `
         <div class="pralinki-card-price-values">
           <strong>${formatPrice(price)}</strong>
