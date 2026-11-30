@@ -584,6 +584,12 @@ body.legal-page {
   transition: opacity 0.2s ease;
 }
 
+.legal-section a[href^="tel:"],
+.legal-section a[x-apple-data-detectors] {
+  color: inherit;
+  text-decoration: none;
+}
+
 .legal-section a:hover,
 .legal-section a:focus-visible {
   opacity: 0.5;
