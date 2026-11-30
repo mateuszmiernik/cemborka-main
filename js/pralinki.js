@@ -8,7 +8,7 @@
       id: "sliwka",
       slug: "pralinka-sliwka",
       color: "Śliwka",
-      cardImage: "/images/pralinki/pralinka-sliwka-papilotka.png",
+      cardImage: "/images/pralinki/pralinka-sliwka-papilotka.png?v=2",
     },
     {
       id: "zurawina",
