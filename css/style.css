@@ -3472,7 +3472,7 @@ body.pralinki-selection-open {
 
 /* The artwork bottom row is Wiśnia in the middle, then Śliwka. */
 .pralinki-hotspot[data-pralinka="sliwka"] {
-  --hotspot-image: url("../images/pralinki/pralinka-sliwka-papilotka.png");
+  --hotspot-image: url("../images/pralinki/pralinka-sliwka-papilotka.png?v=2");
   --hotspot-x: 44.9%;
   --hotspot-y: 68.7%;
   --hotspot-width: 5%;
