@@ -2495,6 +2495,20 @@ function setupHolidayNotice() {
     document.querySelector(".home-container"),
   ].filter(Boolean);
 
+  // Klik w tło (overlay poza kartą komunikatu) zamyka modal, tak jak przycisk X.
+  let pointerDownTarget = null;
+
+  const handleOverlayPointerDown = (event) => {
+    pointerDownTarget = event.target;
+  };
+
+  const handleOverlayClick = (event) => {
+    // Zamykamy tylko wtedy, gdy klik zaczął się i skończył na tle — zaznaczanie
+    // tekstu rozpoczęte wewnątrz karty i puszczone poza nią nie zamyka modala.
+    if (pointerDownTarget !== overlay || event.target !== overlay) return;
+    closeNotice();
+  };
+
   const closeNotice = () => {
     if (overlay.hidden) return;
 
@@ -2505,6 +2519,8 @@ function setupHolidayNotice() {
       element.removeAttribute("aria-hidden");
     });
     document.removeEventListener("keydown", handleDialogKeydown);
+    overlay.removeEventListener("pointerdown", handleOverlayPointerDown);
+    overlay.removeEventListener("click", handleOverlayClick);
     document.querySelector(".logo")?.focus({ preventScroll: true });
   };
 
@@ -2529,6 +2545,8 @@ function setupHolidayNotice() {
     element.setAttribute("aria-hidden", "true");
   });
   closeButton.addEventListener("click", closeNotice);
+  overlay.addEventListener("pointerdown", handleOverlayPointerDown);
+  overlay.addEventListener("click", handleOverlayClick);
   document.addEventListener("keydown", handleDialogKeydown);
   dialog.focus({ preventScroll: true });
 }
