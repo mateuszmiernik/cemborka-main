@@ -2521,7 +2521,6 @@ function setupHolidayNotice() {
     document.removeEventListener("keydown", handleDialogKeydown);
     overlay.removeEventListener("pointerdown", handleOverlayPointerDown);
     overlay.removeEventListener("click", handleOverlayClick);
-    document.querySelector(".logo")?.focus({ preventScroll: true });
   };
 
   const handleDialogKeydown = (event) => {
