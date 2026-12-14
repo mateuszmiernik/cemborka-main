@@ -34,7 +34,7 @@
             window.history.replaceState(null, '', normalizedUrl || '/');
         })();
     </script>
-    <link rel="stylesheet" href="css/style.css?v=26">
+    <link rel="stylesheet" href="css/style.css?v=27">
 </head>
 <body class="home-page">
     <!-- HEADER -->
@@ -71,6 +71,23 @@
         </div>
     </main>
 
-    <script src="js/script.js?v=14"></script>
+    <!-- Świąteczna informacja o wysyłkach -->
+    <div class="holiday-notice-overlay" id="holidayNoticeOverlay">
+        <section class="holiday-notice" role="dialog" aria-modal="true" aria-labelledby="holidayNoticeTitle" aria-describedby="holidayNoticeMessage" tabindex="-1">
+            <button class="holiday-notice-close" type="button" aria-label="Zamknij komunikat o wysyłkach">
+                <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </button>
+            <p class="holiday-notice-eyebrow">Informacja o wysyłkach</p>
+            <h2 class="holiday-notice-title" id="holidayNoticeTitle">Przerwa świąteczna</h2>
+            <p class="holiday-notice-message" id="holidayNoticeMessage">
+                Ostatnie przedświąteczne wysyłki realizujemy do 18 grudnia. Zamówienia złożone po tym terminie wyślemy po naszej przerwie świąteczno-noworocznej - 4 stycznia. Dziękujemy, że jesteście z nami, i życzymy Wam cudownych, <span class="holiday-notice-statement">STATEMENT Świąt!</span>
+            </p>
+            <p class="holiday-notice-signature">Cemborka</p>
+        </section>
+    </div>
+
+    <script src="js/script.js?v=15"></script>
 </body>
 </html>

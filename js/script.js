@@ -2483,6 +2483,56 @@ function resetPageTransitionState() {
   });
 }
 
+function setupHolidayNotice() {
+  const overlay = document.getElementById("holidayNoticeOverlay");
+  const dialog = overlay?.querySelector(".holiday-notice");
+  const closeButton = overlay?.querySelector(".holiday-notice-close");
+
+  if (!overlay || !dialog || !closeButton) return;
+
+  const backgroundElements = [
+    document.querySelector(".header"),
+    document.querySelector(".home-container"),
+  ].filter(Boolean);
+
+  const closeNotice = () => {
+    if (overlay.hidden) return;
+
+    overlay.hidden = true;
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("holiday-notice-open");
+    backgroundElements.forEach((element) => {
+      element.removeAttribute("aria-hidden");
+    });
+    document.removeEventListener("keydown", handleDialogKeydown);
+    document.querySelector(".logo")?.focus({ preventScroll: true });
+  };
+
+  const handleDialogKeydown = (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeNotice();
+      return;
+    }
+
+    if (event.key === "Tab") {
+      // Komunikat ma tylko jeden element interaktywny — przycisk zamknięcia.
+      event.preventDefault();
+      closeButton.focus({ preventScroll: true });
+    }
+  };
+
+  overlay.hidden = false;
+  overlay.setAttribute("aria-hidden", "false");
+  document.body.classList.add("holiday-notice-open");
+  backgroundElements.forEach((element) => {
+    element.setAttribute("aria-hidden", "true");
+  });
+  closeButton.addEventListener("click", closeNotice);
+  document.addEventListener("keydown", handleDialogKeydown);
+  dialog.focus({ preventScroll: true });
+}
+
 function setupHamburgerMenu() {
   const menuButton = document.querySelector(".menu-button");
   const header = document.querySelector(".header");
@@ -2626,6 +2676,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   setupHamburgerMenu();
+  setupHolidayNotice();
   setupBackButtonNavigation();
 
   // Uruchomienie renderowania po załadowaniu DOM
