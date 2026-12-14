@@ -24,6 +24,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="CEMBORKA">
     <link rel="manifest" href="favicon/site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=close" />
     <script>
         (function () {
             if (window.location.protocol === 'file:') return;
@@ -34,7 +37,7 @@
             window.history.replaceState(null, '', normalizedUrl || '/');
         })();
     </script>
-    <link rel="stylesheet" href="css/style.css?v=27">
+    <link rel="stylesheet" href="css/style.css?v=28">
 </head>
 <body class="home-page">
     <!-- HEADER -->
@@ -75,16 +78,14 @@
     <div class="holiday-notice-overlay" id="holidayNoticeOverlay">
         <section class="holiday-notice" role="dialog" aria-modal="true" aria-labelledby="holidayNoticeTitle" aria-describedby="holidayNoticeMessage" tabindex="-1">
             <button class="holiday-notice-close" type="button" aria-label="Zamknij komunikat o wysyłkach">
-                <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
-                    <path d="M6 6l12 12M18 6L6 18" />
-                </svg>
+                <span class="order-icon material-symbols-outlined" aria-hidden="true">close</span>
             </button>
             <p class="holiday-notice-eyebrow">Informacja o wysyłkach</p>
             <h2 class="holiday-notice-title" id="holidayNoticeTitle">Przerwa świąteczna</h2>
             <p class="holiday-notice-message" id="holidayNoticeMessage">
                 Ostatnie przedświąteczne wysyłki realizujemy do 18 grudnia. Zamówienia złożone po tym terminie wyślemy po naszej przerwie świąteczno-noworocznej - 4 stycznia. Dziękujemy, że jesteście z nami, i życzymy Wam cudownych, <span class="holiday-notice-statement">STATEMENT Świąt!</span>
             </p>
-            <p class="holiday-notice-signature">Cemborka</p>
+            <p class="holiday-notice-signature">CEMBORKA</p>
         </section>
     </div>
 
