@@ -26,6 +26,7 @@
     <link rel="manifest" href="../favicon/site.webmanifest">
     <link rel="stylesheet" href="../css/style.css?v=29">
     <link rel="stylesheet" href="../css/desktop.css?v=4" media="(min-width: 1024px)">
+    <link rel="stylesheet" href="../css/cookies.css?v=1">
 </head>
 <body class="contact-page">
     <header class="header">
@@ -77,6 +78,39 @@
         </nav>
     </main>
 
+    <!-- BANER ZGÓD COOKIES (Meta Pixel ładuje się dopiero po zgodzie — js/consent.js) -->
+    <section class="cookie-banner" id="cookieBanner" role="region" aria-label="Prywatność i pliki cookies" hidden>
+        <div class="cookie-banner-inner">
+            <h2 class="cookie-banner-title">Prywatność i pliki cookies</h2>
+            <p class="cookie-banner-text">Używamy plików cookies. Niezbędne zapisują Twój wybór. Za zgodą używamy też cookies marketingowych Meta Pixela (Facebook/Instagram), żeby mierzyć skuteczność reklam i pokazywać Ci dopasowane treści. Szczegóły znajdziesz w <a href="../polityka-prywatnosci/#privacy-section-6">Polityce prywatności</a>.</p>
+            <div class="cookie-banner-actions">
+                <button type="button" class="cookie-banner-button cookie-banner-button--primary" id="cookieAcceptButton">Akceptuję wszystkie</button>
+                <button type="button" class="cookie-banner-button" id="cookieRejectButton">Odrzucam</button>
+                <button type="button" class="cookie-banner-button" id="cookieSettingsToggle" aria-expanded="false" aria-controls="cookieSettings">Dostosuj</button>
+            </div>
+            <div class="cookie-settings-panel" id="cookieSettings" hidden>
+                <div class="cookie-category">
+                    <div class="cookie-category-body">
+                        <h3 class="cookie-category-title">Niezbędne</h3>
+                        <p class="cookie-category-text">Zapisują Twój wybór cookies. Strona nie działałaby poprawnie bez nich, dlatego nie wymagają zgody i są zawsze włączone.</p>
+                    </div>
+                    <input type="checkbox" class="cookie-category-toggle" checked disabled aria-label="Niezbędne — zawsze włączone">
+                </div>
+                <div class="cookie-category">
+                    <div class="cookie-category-body">
+                        <label class="cookie-category-title" for="cookieMarketingToggle">Marketingowe — Meta Pixel</label>
+                        <p class="cookie-category-text">Pozwalają Meta (Facebook/Instagram) mierzyć skuteczność reklam i dopasowywać treści reklamowe do Twoich zainteresowań.</p>
+                    </div>
+                    <input type="checkbox" class="cookie-category-toggle" id="cookieMarketingToggle" aria-label="Zgoda na cookies marketingowe Meta Pixela">
+                </div>
+                <div class="cookie-banner-actions">
+                    <button type="button" class="cookie-banner-button cookie-banner-button--primary" id="cookieSettingsSaveButton">Zapisz mój wybór</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="../js/consent.js?v=1"></script>
     <script src="../js/script.js?v=17"></script>
 </body>
 </html>

@@ -140,6 +140,16 @@ Przykladowo dla tej strony:
 Zmien tylko `ORDER_FORM_CONFIG.endpoint` w `js/data.js` na URL backendu Go.
 Struktura JSON payloadu jest opisana w `backend/order_handler.go`.
 
+## Meta Pixel i pliki cookies (zgody)
+
+Baner zgód (`js/consent.js`, `css/cookies.css`) jest na wszystkich podstronach, a Meta
+Pixel ładuje się wyłącznie po zgodzie marketingowej. Aby aktywować Pixel, wystarczy
+wkleić jego ID z Menedżera zdarzeń Meta w jednym miejscu: `META_PIXEL_ID` w
+`js/consent.js` (nie wklejać snippeta do `<head>`). Zgoda zapisuje się w cookie
+`cemborka_consent` (12 miesięcy); zmienić/cofnąć zgodę można przez „USTAWIENIA COOKIES”
+w menu. Zasady opisuje sekcja 6 Polityki prywatności, a krok-po-kroku instrukcję
+uruchomienia i testowania: `docs/meta-pixel-i-cookies.md`.
+
 ## Przystosowanie do Golanga
 
 Aby przerobić na Golanga:
@@ -148,6 +158,8 @@ Aby przerobić na Golanga:
 2. **Przenieś dane z `data.js`** na backend (baza danych)
 3. **Wygeneruj dynamiczne URL-e** na backendzie
 4. **Skopiuj CSS i strukturę HTML** - mogą pozostać bez zmian
+5. **Umieść baner zgód w szablonie bazowym** - fragment `#cookieBanner` oraz `js/consent.js`
+   i `css/cookies.css` muszą trafić na każdą stronę (zob. `docs/meta-pixel-i-cookies.md`)
 
 Struktura JavaScript jest prosta - łatwo się konwertuje.
 
