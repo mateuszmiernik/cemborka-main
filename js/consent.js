@@ -16,10 +16,7 @@
 (function () {
   'use strict';
 
-  // === META PIXEL: wklej tutaj numeryczne ID z Menedżera zdarzeń Meta ===
-  // Np. META_PIXEL_ID = '123456789012345';
-  // Dopóki pole jest puste, baner zgód działa normalnie, a Pixel stoi w miejscu.
-  var META_PIXEL_ID = '';
+  var META_PIXEL_ID = '1457935559351453';
 
   // === GOOGLE ANALYTICS 4: wklej tutaj Measurement ID (format G-XXXXXXXXXX) ===
   // Znajdziesz je w GA4: Admin → Strumienie danych → Strumień WWW → Identyfikator pomiaru.
