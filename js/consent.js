@@ -1,15 +1,17 @@
 /*
- * Zgody na pliki cookies + Meta Pixel (CEMBORKA)
+ * Zgody na pliki cookies + Meta Pixel + Google Analytics 4 (CEMBORKA)
  * ------------------------------------------------------------
- * JEDYNE MIEJSCE DO EDYCJI: META_PIXEL_ID poniżej.
- * Pixel ładuje się WYŁĄCZNIE po wyrażeniu zgody marketingowej
- * w banerze cookies — nigdy przed kliknięciem „Akceptuję”.
- * Bez zgody do przeglądarki nie trafia ani fbevents.js, ani _fbp/_fbc.
+ * JEDYNE MIEJSCA DO EDYCJI: META_PIXEL_ID i GA_MEASUREMENT_ID poniżej.
+ * Oba narzędzia ładują się WYŁĄCZNIE po wyrażeniu zgody w banerze cookies
+ * (odpowiednio: marketingowej i analitycznej) — nigdy przed kliknięciem
+ * „Akceptuję”. Bez zgody do przeglądarki nie trafiają ani fbevents.js/_fbp/_fbc,
+ * ani gtag.js/_ga.
  *
- * API dla przyszłych zdarzeń (np. ViewContent na stronie produktu):
- *   window.CemborkaConsent.track('ViewContent', { content_ids: ['...'] });
- * Zdarzenie zostanie wysłane tylko, gdy użytkownik wyraził zgodę
- * marketingową i Pixel jest załadowany. W przeciwnym razie jest odrzucane.
+ * API dla przyszłych zdarzeń:
+ *   window.CemborkaConsent.track('ViewContent', { content_ids: ['...'] });       // Meta Pixel
+ *   window.CemborkaConsent.trackAnalytics('view_item', { items: [...] });        // GA4
+ * Zdarzenie zostanie wysłane tylko, gdy użytkownik wyraził odpowiednią zgodę
+ * i dane narzędzie jest załadowane. W przeciwnym razie jest odrzucane.
  */
 (function () {
   'use strict';
@@ -19,17 +21,41 @@
   // Dopóki pole jest puste, baner zgód działa normalnie, a Pixel stoi w miejscu.
   var META_PIXEL_ID = '';
 
+  // === GOOGLE ANALYTICS 4: wklej tutaj Measurement ID (format G-XXXXXXXXXX) ===
+  // Znajdziesz je w GA4: Admin → Strumienie danych → Strumień WWW → Identyfikator pomiaru.
+  // Dopóki pole jest puste, baner zgód działa normalnie, a GA4 stoi w miejscu.
+  var GA_MEASUREMENT_ID = '';
+
   var CONSENT_COOKIE_NAME = 'cemborka_consent';
-  // Zwiększ wersję, gdy istotnie zmienisz Politykę prywatności (sekcja 6),
-  // a użytkownicy zostaną poproszeni o zgodę od nowa.
-  var CONSENT_VERSION = 1;
+  // Zwiększ wersję, gdy istotnie zmienisz Politykę prywatności (sekcja 6)
+  // albo dodasz nową kategorię cookies, a użytkownicy zostaną poproszeni
+  // o zgodę od nowa. (v2: dodana kategoria analityczna Google Analytics.)
+  var CONSENT_VERSION = 2;
   var CONSENT_MAX_AGE_SECONDS = 60 * 60 * 24 * 365; // 12 miesięcy
   var PIXEL_COOKIE_NAMES = ['_fbp', '_fbc'];
 
   var pixelLoaded = false;
+  var analyticsLoaded = false;
 
   function isValidPixelId(id) {
     return typeof id === 'string' && /^\d{5,}$/.test(id.trim());
+  }
+
+  function isValidGaMeasurementId(id) {
+    return typeof id === 'string' && /^G-[A-Z0-9]+$/i.test(id.trim());
+  }
+
+  function insertExternalScript(src) {
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = src;
+    var firstScript = document.getElementsByTagName('script')[0];
+    if (firstScript && firstScript.parentNode) {
+      firstScript.parentNode.insertBefore(script, firstScript);
+    } else {
+      (document.head || document.documentElement).appendChild(script);
+    }
+    return script;
   }
 
   function readCookie(name) {
@@ -44,6 +70,16 @@
     return null;
   }
 
+  function getCookieNames() {
+    if (!document.cookie) return [];
+    return document.cookie
+      .split(';')
+      .map(function (part) {
+        return part.trim().split('=')[0];
+      })
+      .filter(Boolean);
+  }
+
   function readStoredConsent() {
     var raw = readCookie(CONSENT_COOKIE_NAME);
     if (!raw) return null;
@@ -54,6 +90,7 @@
         parsed.v !== CONSENT_VERSION ||
         parsed.necessary !== true ||
         typeof parsed.marketing !== 'boolean' ||
+        typeof parsed.analytics !== 'boolean' ||
         typeof parsed.ts !== 'number'
       ) {
         return null;
@@ -64,12 +101,13 @@
     }
   }
 
-  function writeStoredConsent(marketing) {
+  function writeStoredConsent(choices) {
     var value = encodeURIComponent(
       JSON.stringify({
         v: CONSENT_VERSION,
         necessary: true,
-        marketing: marketing === true,
+        marketing: choices.marketing === true,
+        analytics: choices.analytics === true,
         ts: Date.now(),
       }),
     );
@@ -95,15 +133,31 @@
     document.cookie = cookie;
   }
 
-  function deleteMetaCookies() {
+  function deleteCookies(names) {
     var host = window.location.hostname;
-    PIXEL_COOKIE_NAMES.forEach(function (name) {
+    names.forEach(function (name) {
       deleteCookie(name);
       if (host) {
         deleteCookie(name, host);
         deleteCookie(name, '.' + host);
       }
     });
+  }
+
+  function deleteMetaCookies() {
+    deleteCookies(PIXEL_COOKIE_NAMES);
+  }
+
+  function deleteGoogleAnalyticsCookies() {
+    var names = getCookieNames().filter(function (name) {
+      return (
+        name === '_ga' ||
+        name.indexOf('_ga_') === 0 ||
+        name === '_gid' ||
+        name.indexOf('_gat') === 0
+      );
+    });
+    deleteCookies(names);
   }
 
   function loadMetaPixel() {
@@ -129,19 +183,39 @@
     n.version = '2.0';
     n.queue = [];
 
-    var script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
-    var firstScript = document.getElementsByTagName('script')[0];
-    if (firstScript && firstScript.parentNode) {
-      firstScript.parentNode.insertBefore(script, firstScript);
-    } else {
-      (document.head || document.documentElement).appendChild(script);
-    }
+    insertExternalScript('https://connect.facebook.net/en_US/fbevents.js');
 
     window.fbq('init', META_PIXEL_ID.trim());
     window.fbq('track', 'PageView');
     pixelLoaded = true;
+    return true;
+  }
+
+  function loadGoogleAnalytics() {
+    if (analyticsLoaded) return true;
+    if (!isValidGaMeasurementId(GA_MEASUREMENT_ID)) {
+      if (GA_MEASUREMENT_ID) {
+        console.warn(
+          '[CEMBORKA] GA_MEASUREMENT_ID w js/consent.js wygląda na nieprawidłowe Measurement ID GA4 (oczekiwane np. G-XXXXXXXXXX).',
+        );
+      }
+      return false;
+    }
+
+    /* Standardowa instalacja gtag.js dla GA4 — ładowana tylko po zgodzie analitycznej */
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+
+    insertExternalScript(
+      'https://www.googletagmanager.com/gtag/js?id=' +
+        encodeURIComponent(GA_MEASUREMENT_ID.trim()),
+    );
+
+    window.gtag('js', new Date());
+    window.gtag('config', GA_MEASUREMENT_ID.trim());
+    analyticsLoaded = true;
     return true;
   }
 
@@ -154,6 +228,11 @@
     return !!consent && consent.marketing === true;
   }
 
+  function hasAnalyticsConsent() {
+    var consent = readStoredConsent();
+    return !!consent && consent.analytics === true;
+  }
+
   function track(eventName, params) {
     if (
       !hasMarketingConsent() ||
@@ -164,6 +243,22 @@
     }
     try {
       window.fbq('track', eventName, params || {});
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function trackAnalytics(eventName, params) {
+    if (
+      !hasAnalyticsConsent() ||
+      !analyticsLoaded ||
+      typeof window.gtag !== 'function'
+    ) {
+      return false;
+    }
+    try {
+      window.gtag('event', eventName, params || {});
       return true;
     } catch {
       return false;
@@ -187,6 +282,7 @@
   var settingsPanel = null;
   var settingsToggle = null;
   var marketingToggle = null;
+  var analyticsToggle = null;
 
   function showBanner() {
     if (banner) banner.hidden = false;
@@ -200,34 +296,57 @@
     if (!banner) return;
     var consent = readStoredConsent();
     if (marketingToggle) {
-      // Brak wcześniejszej zgody = Marketing domyślnie wyłączony (brak pre-ticku).
+      // Brak wcześniejszej zgody = kategorie domyślnie wyłączone (brak pre-ticku).
       marketingToggle.checked = !!consent && consent.marketing === true;
+    }
+    if (analyticsToggle) {
+      analyticsToggle.checked = !!consent && consent.analytics === true;
     }
     if (settingsPanel) settingsPanel.hidden = false;
     if (settingsToggle) settingsToggle.setAttribute('aria-expanded', 'true');
     showBanner();
-    if (marketingToggle) {
-      marketingToggle.focus({ preventScroll: true });
+    if (analyticsToggle) {
+      analyticsToggle.focus({ preventScroll: true });
     }
   }
 
-  function saveChoice(marketing) {
-    var wasPixelLoaded = pixelLoaded;
-    var granted = marketing === true;
+  function normalizeChoices(input) {
+    if (input === true) return { marketing: true, analytics: true };
+    if (input === false) return { marketing: false, analytics: false };
+    return {
+      marketing: !!input && input.marketing === true,
+      analytics: !!input && input.analytics === true,
+    };
+  }
 
-    writeStoredConsent(granted);
+  function saveChoice(input) {
+    var choices = normalizeChoices(input);
+    var wasPixelLoaded = pixelLoaded;
+    var wasAnalyticsLoaded = analyticsLoaded;
+    var needsReload = false;
+
+    writeStoredConsent(choices);
     hideBanner();
 
-    if (granted) {
+    if (choices.marketing) {
       loadMetaPixel();
     } else {
       revokeMetaPixel();
-      if (wasPixelLoaded) {
-        // fbevents.js raz załadowany w tej sesji da się usunąć tylko
-        // przez przeładowanie strony — po wycofaniu zgody Pixel wraca
-        // do trybu „wyłączony” i nie ładuje się ponownie.
-        window.location.reload();
-      }
+      if (wasPixelLoaded) needsReload = true;
+    }
+
+    if (choices.analytics) {
+      loadGoogleAnalytics();
+    } else {
+      deleteGoogleAnalyticsCookies();
+      if (wasAnalyticsLoaded) needsReload = true;
+    }
+
+    if (needsReload) {
+      // fbevents.js / gtag.js raz załadowane w tej sesji da się usunąć tylko
+      // przez przeładowanie strony — po wycofaniu zgody narzędzia wracają
+      // do trybu „wyłączone” i nie ładują się ponownie.
+      window.location.reload();
     }
   }
 
@@ -236,6 +355,7 @@
     settingsPanel = document.getElementById('cookieSettings');
     settingsToggle = document.getElementById('cookieSettingsToggle');
     marketingToggle = document.getElementById('cookieMarketingToggle');
+    analyticsToggle = document.getElementById('cookieAnalyticsToggle');
     if (!banner) return;
 
     var acceptButton = document.getElementById('cookieAcceptButton');
@@ -244,17 +364,20 @@
 
     if (acceptButton) {
       acceptButton.addEventListener('click', function () {
-        saveChoice(true);
+        saveChoice({ marketing: true, analytics: true });
       });
     }
     if (rejectButton) {
       rejectButton.addEventListener('click', function () {
-        saveChoice(false);
+        saveChoice({ marketing: false, analytics: false });
       });
     }
     if (settingsSaveButton) {
       settingsSaveButton.addEventListener('click', function () {
-        saveChoice(!!(marketingToggle && marketingToggle.checked));
+        saveChoice({
+          marketing: !!(marketingToggle && marketingToggle.checked),
+          analytics: !!(analyticsToggle && analyticsToggle.checked),
+        });
       });
     }
     if (settingsToggle && settingsPanel) {
@@ -262,8 +385,8 @@
         var isOpen = !settingsPanel.hidden;
         settingsPanel.hidden = isOpen;
         settingsToggle.setAttribute('aria-expanded', String(!isOpen));
-        if (!isOpen && marketingToggle) {
-          marketingToggle.focus({ preventScroll: true });
+        if (!isOpen && analyticsToggle) {
+          analyticsToggle.focus({ preventScroll: true });
         }
       });
     }
@@ -271,8 +394,9 @@
     var stored = readStoredConsent();
     if (stored) {
       if (stored.marketing) loadMetaPixel();
+      if (stored.analytics) loadGoogleAnalytics();
     } else {
-      // Brak zapisanej zgody: pokaż baner, Pixel pozostaje wyłączony.
+      // Brak zapisanej zgody: pokaż baner, narzędzia pozostają wyłączone.
       showBanner();
     }
   }
@@ -280,17 +404,22 @@
   window.CemborkaConsent = {
     getConsent: getConsent,
     hasMarketingConsent: hasMarketingConsent,
+    hasAnalyticsConsent: hasAnalyticsConsent,
     track: track,
+    trackAnalytics: trackAnalytics,
     openSettings: openSettings,
     acceptAll: function () {
-      saveChoice(true);
+      saveChoice({ marketing: true, analytics: true });
     },
     rejectAll: function () {
-      saveChoice(false);
+      saveChoice({ marketing: false, analytics: false });
     },
     saveChoice: saveChoice,
     isPixelLoaded: function () {
       return pixelLoaded;
+    },
+    isAnalyticsLoaded: function () {
+      return analyticsLoaded;
     },
   };
 

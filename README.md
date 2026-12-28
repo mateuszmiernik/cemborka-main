@@ -140,12 +140,13 @@ Przykladowo dla tej strony:
 Zmien tylko `ORDER_FORM_CONFIG.endpoint` w `js/data.js` na URL backendu Go.
 Struktura JSON payloadu jest opisana w `backend/order_handler.go`.
 
-## Meta Pixel i pliki cookies (zgody)
+## Meta Pixel, Google Analytics i pliki cookies (zgody)
 
 Baner zgód (`js/consent.js`, `css/cookies.css`) jest na wszystkich podstronach, a Meta
-Pixel ładuje się wyłącznie po zgodzie marketingowej. Aby aktywować Pixel, wystarczy
-wkleić jego ID z Menedżera zdarzeń Meta w jednym miejscu: `META_PIXEL_ID` w
-`js/consent.js` (nie wklejać snippeta do `<head>`). Zgoda zapisuje się w cookie
+Pixel i Google Analytics 4 ładują się wyłącznie po zgodzie (odpowiednio marketingowej
+i analitycznej). Aby je aktywować, wystarczy wkleić ID w jednym miejscu:
+`META_PIXEL_ID` (z Menedżera zdarzeń Meta) oraz `GA_MEASUREMENT_ID` (np. `G-XXXXXXXXXX`
+z GA4) w `js/consent.js` (nie wklejać snippetów do `<head>`). Zgoda zapisuje się w cookie
 `cemborka_consent` (12 miesięcy); zmienić/cofnąć zgodę można przez „USTAWIENIA COOKIES”
 w menu. Zasady opisuje sekcja 6 Polityki prywatności, a krok-po-kroku instrukcję
 uruchomienia i testowania: `docs/meta-pixel-i-cookies.md`.
