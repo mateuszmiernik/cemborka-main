@@ -605,7 +605,7 @@ const PRALINKI_PUBLIC_LAUNCH = true;
 // Konfiguracja wysylki formularza zamowienia.
 // Ustaw endpoint Cloudflare Worker (patrz backend/order-worker.js).
 // Przyklad: 'https://cemborka-order.nazwauzytkownika.workers.dev'
-// Po migracji na Go: podmien na URL backendu – nic innego nie trzeba zmieniac.
+// Po migracji na Go: podmien na URL backendu - nic innego nie trzeba zmieniac.
 const ORDER_FORM_CONFIG = {
   endpoint: 'https://soft-night-a202.cemborka.workers.dev'
 };

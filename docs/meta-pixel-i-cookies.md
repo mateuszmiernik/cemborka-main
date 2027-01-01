@@ -119,5 +119,5 @@ bez ruszania baneru.
   Jest to ujawnione w Polityce (sekcje 3 i 6d); docelowe rozwiązanie to pobranie
   ikon lokalnie, tak jak czcionki Degular — do zrobienia osobno, jeśli chcesz
   domknąć temat w 100%.
-- Conversions API (wysyłka zdarzeń serwer–serwer) to osobny, późniejszy etap —
+- Conversions API (wysyłka zdarzeń serwer-serwer) to osobny, późniejszy etap —
   obecna instalacja jest w pełni po stronie przeglądarki.

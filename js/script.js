@@ -1035,7 +1035,7 @@ function buildOrderMailPayload(form) {
     ]?.textContent?.trim() || "";
   const orderItems = buildOrderItemsPayload(form);
 
-  // Czysty payload strukturalny – Go/backend sam formatuje maila z tych danych.
+  // Czysty payload strukturalny - Go/backend sam formatuje maila z tych danych.
   return {
     customerName,
     customerEmail,

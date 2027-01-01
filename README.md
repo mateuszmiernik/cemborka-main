@@ -99,7 +99,7 @@ Wszystkie dane są w pliku `js/data.js` w tablicy `products`. Każdy produkt zaw
 ## Wysylka formularza zamowienia na maila (Cloudflare Worker + Resend)
 
 Formularz wysyla dane zamowienia przez Cloudflare Worker (darmowy) do Resend, ktory wysyla maila.
-Po migracji na Go wystarczy zmienic jeden URL – frontend nie wymaga zadnych zmian.
+Po migracji na Go wystarczy zmienic jeden URL - frontend nie wymaga zadnych zmian.
 
 ### Konfiguracja (jednorazowo, ~5 minut)
 
