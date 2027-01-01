@@ -18,10 +18,7 @@
 
   var META_PIXEL_ID = '1457935559351453';
 
-  // === GOOGLE ANALYTICS 4: wklej tutaj Measurement ID (format G-XXXXXXXXXX) ===
-  // Znajdziesz je w GA4: Admin → Strumienie danych → Strumień WWW → Identyfikator pomiaru.
-  // Dopóki pole jest puste, baner zgód działa normalnie, a GA4 stoi w miejscu.
-  var GA_MEASUREMENT_ID = '';
+  var GA_MEASUREMENT_ID = 'G-DCKSW5GMY3';
 
   var CONSENT_COOKIE_NAME = 'cemborka_consent';
   // Zwiększ wersję, gdy istotnie zmienisz Politykę prywatności (sekcja 6)
