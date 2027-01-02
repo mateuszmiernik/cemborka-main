@@ -1035,7 +1035,7 @@ function buildOrderMailPayload(form) {
     ]?.textContent?.trim() || "";
   const orderItems = buildOrderItemsPayload(form);
 
-  // Czysty payload strukturalny – Go/backend sam formatuje maila z tych danych.
+  // Czysty payload strukturalny - Go/backend sam formatuje maila z tych danych.
   return {
     customerName,
     customerEmail,
@@ -2571,6 +2571,7 @@ function setupHamburgerMenu() {
         <a href="${toSitePath("modele/")}" class="mobile-menu-link">DOSTĘPNE MODELE</a>
         <a href="${toSitePath("o-marce/")}" class="mobile-menu-link">O MARCE</a>
         <a href="${toSitePath("kontakt/")}" class="mobile-menu-link">KONTAKT</a>
+        <button type="button" class="mobile-menu-link mobile-menu-cookie-button" data-cookie-settings>USTAWIENIA COOKIES</button>
       </nav>
     `;
     document.body.appendChild(menuOverlay);
@@ -2599,7 +2600,7 @@ function setupHamburgerMenu() {
   menuButton.setAttribute("aria-expanded", "false");
   menuButton.setAttribute("aria-controls", "mobileMenuOverlay");
 
-  menuOverlay.querySelectorAll(".mobile-menu-link").forEach((link) => {
+  menuOverlay.querySelectorAll("a.mobile-menu-link").forEach((link) => {
     const href = link.getAttribute("href") || "";
     const targetPage =
       href.replace(/index\.html$/i, "").replace(/\/+$/, "") || "/";
@@ -2630,7 +2631,7 @@ function setupHamburgerMenu() {
     }
   });
 
-  menuOverlay.querySelectorAll("a").forEach((link) => {
+  menuOverlay.querySelectorAll("a, [data-cookie-settings]").forEach((link) => {
     link.addEventListener("click", () => {
       closeMenu();
     });

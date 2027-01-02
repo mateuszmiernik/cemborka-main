@@ -1,5 +1,5 @@
 /**
- * Cloudflare Worker – obsługa zamówień CEMBORKA przez Resend.
+ * Cloudflare Worker - obsługa zamówień CEMBORKA przez Resend.
  *
  * Jak wdrożyć (jednorazowo, ~5 minut):
  *  1. Załóż konto na https://workers.cloudflare.com (darmowe)
@@ -11,7 +11,7 @@
  *  5. Skopiuj URL Workera (np. https://cemborka-order.nazwauzytkownika.workers.dev)
  *  6. Wklej go w js/data.js:
  *       ORDER_FORM_CONFIG.endpoint = 'https://cemborka-order.nazwauzytkownika.workers.dev'
- *  7. Gotowe – formularz zacznie wysyłać maile przez Resend.
+ *  7. Gotowe - formularz zacznie wysyłać maile przez Resend.
  *
  * Kiedy kolega skończy backend w Go:
  *  - Zmień tylko ORDER_FORM_CONFIG.endpoint na nowy URL.
@@ -122,7 +122,7 @@ function buildEmailText(o) {
 }
 
 function buildCorsHeaders(origin, allowed) {
-  // Jeśli lista allowed jest pusta – przepuszczamy wszystko (ok na etapie dewelopmentu).
+  // Jeśli lista allowed jest pusta - przepuszczamy wszystko (ok na etapie dewelopmentu).
   const allowOrigin = allowed.length === 0 || allowed.includes(origin)
     ? (origin || '*')
     : allowed[0];
